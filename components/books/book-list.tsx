@@ -121,6 +121,47 @@ export function BookList({
   const format = useFormatter();
   const view = useSyncExternalStore(subscribeView, getView, getServerView);
 
+  const query = searchParams.toString();
+  const libraryHref = query ? `${pathname}?${query}` : pathname;
+
+  function rememberPosition() {
+    try {
+      sessionStorage.setItem("apus-library:return-position", JSON.stringify({
+        href: libraryHref,
+        y: window.scrollY,
+      }));
+    } catch {
+      // Navigation still works when browser storage is unavailable.
+    }
+  }
+
+  useEffect(() => {
+    let y: number;
+    try {
+      const raw = sessionStorage.getItem("apus-library:return-position");
+      if (!raw) return;
+      sessionStorage.removeItem("apus-library:return-position");
+      const saved = JSON.parse(raw);
+      if (saved.href !== libraryHref || typeof saved.y !== "number" ||
+          !Number.isFinite(saved.y) || saved.y < 0) return;
+      y = saved.y;
+    } catch {
+      return;
+    }
+
+    // Wait for the selected layout to render before restoring its position.
+    let secondFrame = 0;
+    const frame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        window.scrollTo({ top: y, behavior: "instant" });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [libraryHref]);
+
   const [searchValue, setSearchValue] =
     useState(searchTerm);
 
@@ -588,7 +629,8 @@ export function BookList({
                 return (
                   <Link
                     key={book.id}
-                    href={`/books/${book.id}`}
+                    href={`/books/${book.id}?${new URLSearchParams({ from: libraryHref })}`}
+                    onNavigate={rememberPosition}
                     aria-label={t("viewDetails", { title: book.title })}
                     className="group flex items-center gap-3 rounded-xl border border-amber-950/10 bg-white p-3 transition hover:border-amber-300 hover:bg-amber-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 sm:gap-4"
                   >
@@ -619,7 +661,8 @@ export function BookList({
               return (
                 <Link
                   key={book.id}
-                  href={`/books/${book.id}`}
+                  href={`/books/${book.id}?${new URLSearchParams({ from: libraryHref })}`}
+                    onNavigate={rememberPosition}
                   aria-label={t("viewDetails", {
                     title: book.title,
                   })}
