@@ -135,7 +135,17 @@
   "categoriesDescription": "Select every category that applies to this book.",
   "cancel": "Cancel",
   "saving": "Saving...",
+  "duplicates": {
+    "title": "Possible duplicate",
+    "description": "A book with this title and author already exists in the library. Different editions can still be recorded separately.",
+    "unknownYear": "Unknown year",
+    "hint": "The book has not been saved. Edit the fields to check again. Existing records open in a new tab.",
+    "confirm": "I have reviewed the matches and want to save a separate copy.",
+    "saveAnyway": "Save anyway"
+  },
   "errors": {
+    "duplicateCheckFailed": "Could not check for duplicates. The book was not saved. Please try again.",
+    "addFailed": "The book could not be added. Please try again.",
     "bookNotIdentified": "This book could not be identified.",
     "sessionExpired": "Your session has expired. Please log in again.",
     "updateFailed": "The book could not be updated. Please try again.",

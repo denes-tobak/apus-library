@@ -135,7 +135,17 @@
   "categoriesDescription": "Jelöld ki az összes kategóriát, amely illik a könyvhöz.",
   "cancel": "Mégse",
   "saving": "Mentés...",
+  "duplicates": {
+    "title": "Lehetséges duplikáció",
+    "description": "Ilyen címmel és szerzővel már található könyv a könyvtárban. A különböző kiadások természetesen külön is rögzíthetők.",
+    "unknownYear": "Ismeretlen év",
+    "hint": "A könyv még nincs mentve. Javíthatod a mezőket, majd újra megpróbálhatod a mentést. Az adatlapok új lapon nyílnak meg.",
+    "confirm": "Ellenőriztem a találatokat, külön példányként szeretném menteni.",
+    "saveAnyway": "Mentés mégis"
+  },
   "errors": {
+    "duplicateCheckFailed": "Nem sikerült ellenőrizni a duplikációkat. A könyv nem került mentésre. Próbáld újra.",
+    "addFailed": "A könyvet nem sikerült hozzáadni. Próbáld újra.",
     "bookNotIdentified": "A könyvet nem sikerült azonosítani.",
     "sessionExpired": "A munkameneted lejárt. Jelentkezz be újra.",
     "updateFailed": "A könyvet nem sikerült frissíteni. Próbáld újra.",
