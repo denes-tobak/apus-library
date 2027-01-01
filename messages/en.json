@@ -190,7 +190,10 @@
   "series": "Series",
   "categories": "Categories",
   "moreCategories": "+{count} more",
-  "viewBook": "Open record"
+  "viewBook": "Open record",
+    "viewMode": "Library view",
+    "gridView": "Cards",
+    "listView": "List"
 },
 "Pagination": {
   "ariaLabel": "Book pagination",
