@@ -156,6 +156,8 @@
   "submit": "Könyv hozzáadása"
 },
 "Books": {
+    "exportAll": "Teljes könyvtár exportálása",
+    "exportFiltered": "Szűrt találatok exportálása",
   "eyebrow": "A teljes gyűjtemény",
   "title": "Könyvtár",
   "description": "Keress, szűrj és böngéssz a teljes személyes könyvgyűjteményben.",
