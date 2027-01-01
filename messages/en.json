@@ -139,7 +139,8 @@
     "title": "Possible duplicate",
     "description": "A book with this title and author already exists in the library. Different editions can still be recorded separately.",
     "unknownYear": "Unknown year",
-    "hint": "Existing records open in a new tab. If you want to add a separate copy, choose Save anyway.",
+    "hint": "The book has not been saved. Edit the fields to check again. Existing records open in a new tab.",
+    "confirm": "I have reviewed the matches and want to save a separate copy.",
     "saveAnyway": "Save anyway"
   },
   "errors": {

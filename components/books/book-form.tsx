@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {
   useLocale,
   useTranslations,
@@ -64,6 +64,19 @@ export function BookForm({
       errors: {},
     });
 
+  const formRef = useRef<HTMLFormElement>(null);
+  const [editedState, setEditedState] = useState<BookFormState | null>(null);
+  const [confirmedState, setConfirmedState] = useState<BookFormState | null>(null);
+  const showDuplicates = Boolean(state.duplicates?.length) && editedState !== state;
+  const confirmedDuplicate = showDuplicates && confirmedState === state;
+
+  // Each server response is a new review, even when the same matches are returned.
+  useEffect(() => {
+    formRef.current
+      ?.querySelector('[data-form-feedback], [aria-invalid="true"]')
+      ?.scrollIntoView({ block: "center", behavior: "auto" });
+  }, [state]);
+
   const getCategoryLabel = (category: string) =>
     categoryT.has(category)
       ? categoryT(category)
@@ -98,11 +111,29 @@ export function BookForm({
     }`;
 
   return (
-    <form action={formAction} className="space-y-8">
+    <form
+      ref={formRef}
+      action={formAction}
+      onChange={(event) => {
+        if (
+          event.target instanceof HTMLInputElement &&
+          event.target.name === "confirmDuplicate"
+        ) {
+          return;
+        }
+
+        if (showDuplicates) {
+          setEditedState(state);
+          setConfirmedState(null);
+        }
+      }}
+      className="space-y-8"
+    >
       {state.errors.form && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-800"
+          data-form-feedback
+          className="flex items-start gap-3 rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-4 text-base font-semibold text-red-900 shadow-sm"
         >
           <AlertCircle className="mt-0.5 size-5 shrink-0" />
 
@@ -164,7 +195,7 @@ export function BookForm({
             {state.errors.title && (
               <p
                 id="title-error"
-                className="flex items-center gap-1.5 text-sm text-red-700"
+                className="flex items-center gap-1.5 text-sm font-semibold text-red-700"
               >
                 <AlertCircle className="size-4" />
                 {state.errors.title}
@@ -205,7 +236,7 @@ export function BookForm({
             {state.errors.author && (
               <p
                 id="author-error"
-                className="flex items-center gap-1.5 text-sm text-red-700"
+                className="flex items-center gap-1.5 text-sm font-semibold text-red-700"
               >
                 <AlertCircle className="size-4" />
                 {state.errors.author}
@@ -277,7 +308,7 @@ export function BookForm({
             {state.errors.published_year && (
               <p
                 id="published-year-error"
-                className="flex items-center gap-1.5 text-sm text-red-700"
+                className="flex items-center gap-1.5 text-sm font-semibold text-red-700"
               >
                 <AlertCircle className="size-4" />
                 {state.errors.published_year}
@@ -326,7 +357,7 @@ export function BookForm({
             {state.errors.series_number && (
               <p
                 id="series-number-error"
-                className="flex items-center gap-1.5 text-sm text-red-700"
+                className="flex items-center gap-1.5 text-sm font-semibold text-red-700"
               >
                 <AlertCircle className="size-4" />
                 {state.errors.series_number}
@@ -387,43 +418,58 @@ export function BookForm({
         </div>
 
         {state.errors.categories && (
-          <p className="flex items-center gap-1.5 text-sm text-red-700">
+          <p data-form-feedback role="alert" className="flex items-center gap-1.5 text-sm font-semibold text-red-700">
             <AlertCircle className="size-4" />
             {state.errors.categories}
           </p>
         )}
       </fieldset>
 
-      {Boolean(state.duplicates?.length) && (
+      {showDuplicates && (
         <section
-          aria-live="polite"
-          className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950"
+          data-form-feedback
+          aria-labelledby="duplicate-warning-title"
+          className="overflow-hidden rounded-2xl border-2 border-amber-600 bg-amber-50 text-amber-950 shadow-md"
         >
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 size-5 shrink-0" />
+          <div role="alert" className="flex items-start gap-3 bg-amber-200 px-4 py-4 sm:px-5">
+            <AlertCircle className="mt-0.5 size-7 shrink-0 text-amber-900" />
             <div>
-              <h3 className="font-semibold">{t("duplicates.title")}</h3>
-              <p className="mt-1 text-sm leading-6">{t("duplicates.description")}</p>
+              <h3 id="duplicate-warning-title" className="text-lg font-bold">{t("duplicates.title")}</h3>
+              <p className="mt-1 text-sm font-medium leading-6">{t("duplicates.description")}</p>
             </div>
           </div>
-          <ul className="max-h-64 space-y-2 overflow-y-auto">
-            {state.duplicates?.map((book) => (
-              <li key={book.id} className="rounded-xl border border-amber-200 bg-white px-3 py-2">
-                <Link
-                  href={`/books/${book.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-words font-medium underline underline-offset-2"
-                >
-                  {book.title}
-                </Link>
-                <p className="mt-1 break-words text-sm text-stone-600">
-                  {book.author} · {book.published_year ?? t("duplicates.unknownYear")}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm">{t("duplicates.hint")}</p>
+          <div className="space-y-4 p-4 sm:p-5">
+            <ul className="max-h-64 space-y-2 overflow-y-auto">
+              {state.duplicates?.map((book) => (
+                <li key={book.id} className="rounded-xl border border-amber-200 bg-white px-3 py-2">
+                  <Link
+                    href={`/books/${book.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-words font-medium underline underline-offset-2"
+                  >
+                    {book.title}
+                  </Link>
+                  <p className="mt-1 break-words text-sm text-stone-600">
+                    {book.author} · {book.published_year ?? t("duplicates.unknownYear")}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-6">{t("duplicates.hint")}</p>
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-500 bg-white p-3 font-semibold">
+              <input
+                type="checkbox"
+                name="confirmDuplicate"
+                value="yes"
+                checked={confirmedDuplicate}
+                disabled={isPending}
+                onChange={(event) => setConfirmedState(event.target.checked ? state : null)}
+                className="mt-0.5 size-5 shrink-0 accent-amber-800"
+              />
+              <span>{t("duplicates.confirm")}</span>
+            </label>
+          </div>
         </section>
       )}
 
@@ -444,7 +490,7 @@ export function BookForm({
 
         <Button
           type="submit"
-          disabled={isPending}
+          disabled={isPending || (showDuplicates && !confirmedDuplicate)}
           className="bg-[#17231f] text-amber-50 shadow-md shadow-stone-950/10 hover:bg-[#22312b]"
         >
           {isPending ? (
@@ -458,22 +504,10 @@ export function BookForm({
           ) : (
             <>
               <Save className="size-4" />
-              {submitLabel}
+              {confirmedDuplicate ? t("duplicates.saveAnyway") : submitLabel}
             </>
           )}
         </Button>
-        {Boolean(state.duplicates?.length) && (
-          <Button
-            type="submit"
-            name="confirmDuplicate"
-            value="yes"
-            disabled={isPending}
-            variant="outline"
-            className="border-amber-600 bg-amber-100 text-amber-950 hover:bg-amber-200"
-          >
-            {t("duplicates.saveAnyway")}
-          </Button>
-        )}
       </div>
     </form>
   );

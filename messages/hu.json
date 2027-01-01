@@ -139,7 +139,8 @@
     "title": "Lehetséges duplikáció",
     "description": "Ilyen címmel és szerzővel már található könyv a könyvtárban. A különböző kiadások természetesen külön is rögzíthetők.",
     "unknownYear": "Ismeretlen év",
-    "hint": "A meglévő adatlapok új lapon nyílnak meg. Ha külön példányt szeretnél rögzíteni, válaszd a Mentés mégis gombot.",
+    "hint": "A könyv még nincs mentve. Javíthatod a mezőket, majd újra megpróbálhatod a mentést. Az adatlapok új lapon nyílnak meg.",
+    "confirm": "Ellenőriztem a találatokat, külön példányként szeretném menteni.",
     "saveAnyway": "Mentés mégis"
   },
   "errors": {
