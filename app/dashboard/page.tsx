@@ -12,6 +12,7 @@ import {
   Tags,
   UserRound,
   UsersRound,
+  Wrench,
 } from "lucide-react";
 import {
   getFormatter,
@@ -28,6 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
+import { getDuplicateGroups } from "@/services/books/find-duplicate-books";
 
 type LibraryStatistics = {
   total_books: number;
@@ -54,6 +56,12 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const maintenanceT = await getTranslations("Maintenance");
+  const duplicateGroupsQuery = user ? getDuplicateGroups(supabase).catch((error) => {
+    console.error("Unable to load duplicate summary:", error);
+    return null;
+  }) : Promise.resolve(null);
+
   const statisticsQuery = supabase
     .rpc("get_library_statistics")
     .single();
@@ -67,9 +75,11 @@ export default async function DashboardPage() {
   const [
     { data: statistics, error: statisticsError },
     { data: recentBooks, error: recentBooksError },
+    duplicateGroups,
   ] = await Promise.all([
     statisticsQuery,
     recentBooksQuery,
+    duplicateGroupsQuery,
   ]);
 
   if (statisticsError) {
@@ -427,6 +437,14 @@ export default async function DashboardPage() {
                   </div>
 
                   <ChevronRight className="size-4 text-stone-300 group-hover:text-amber-800" />
+                </Link>
+                <Link href="/books/maintenance" className="group flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 transition hover:border-amber-400 hover:bg-amber-100/60">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900"><Wrench className="size-5" /></div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{maintenanceT("title")}</p>
+                    <p className="text-sm text-stone-600">{duplicateGroups === null ? maintenanceT("summaryUnavailable") : maintenanceT("summary", { count: duplicateGroups.length })}</p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-amber-800" />
                 </Link>
               </CardContent>
             </Card>

@@ -256,5 +256,30 @@
     "saveFailed": "The uploaded cover could not be connected to the book.",
     "removeFailed": "The cover could not be removed. Please try again."
   }
-}
+},
+  "Maintenance": {
+    "title": "Library maintenance",
+    "description": "Review your collection and manage records that need attention.",
+    "back": "Back to dashboard",
+    "duplicates": "Possible duplicates",
+    "refresh": "Refresh",
+    "groups": "Duplicate book groups",
+    "booksInGroups": "Book records in groups",
+    "empty": "No possible duplicates found.",
+    "warning": "Books with matching titles and authors are grouped regardless of publication year. Different editions or copies may be intentional. Review the records before deleting.",
+    "copies": "{count, plural, one {# copy} other {# copies}}",
+    "unknownYear": "Unknown year",
+    "open": "Record (new tab)",
+    "pagination": "Duplicate group pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {totalPages}",
+    "scanFailed": "Could not load duplicates. Refresh the page to retry.",
+    "summary": "{count, plural, one {# possible duplicate group} other {# possible duplicate groups}}",
+    "summaryUnavailable": "Check for duplicates",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "changedRecord": "The record has changed or no longer exists. Refresh the page.",
+    "noLongerDuplicate": "This is now the only copy in its group. The book was not deleted. Refresh the page.",
+    "deleteFailed": "Could not check or delete the book. Please try again."
+  }
 }

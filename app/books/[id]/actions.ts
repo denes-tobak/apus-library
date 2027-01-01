@@ -54,6 +54,8 @@ export async function deleteBook(
     };
   }
 
+  revalidatePath("/dashboard");
   revalidatePath("/books");
+  revalidatePath("/books/maintenance");
   redirect("/books");
 }
