@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { InfoHint } from "@/components/ui/info-hint";
 import {
   initialBookCoverState,
   type BookCoverState,
@@ -132,20 +133,17 @@ export function BookCoverForm({
 
   return (
     <section className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white shadow-[0_24px_70px_-40px_rgba(41,37,36,0.6)]">
-      <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-6 sm:px-8">
-        <div className="flex items-start gap-3">
+      <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-4 sm:px-8">
+        <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
             <ImagePlus className="size-5" />
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-stone-950">
-              {t("title")}
-            </h2>
-
-            <p className="mt-1 text-sm leading-6 text-stone-500">
-              {t("description")}
-            </p>
+            <div className="flex items-center gap-1">
+              <h2 className="font-serif text-2xl font-semibold text-stone-950">{t("title")}</h2>
+              <InfoHint label={t("title")} description={t("description")} />
+            </div>
           </div>
         </div>
       </div>

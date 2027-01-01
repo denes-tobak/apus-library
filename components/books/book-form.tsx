@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { InfoHint } from "@/components/ui/info-hint";
 import { BOOK_CATEGORIES } from "@/lib/books/book-categories";
 import type {
   BookFormState,
@@ -146,19 +147,16 @@ export function BookForm({
       )}
 
       <section className="space-y-5">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900">
             <BookOpenText className="size-5" />
           </div>
 
           <div>
-            <h3 className="font-serif text-xl font-semibold text-stone-950">
-              {t("basicInformation")}
-            </h3>
-
-            <p className="mt-1 text-sm leading-6 text-stone-500">
-              {t("basicInformationDescription")}
-            </p>
+            <div className="flex items-center gap-1">
+              <h3 className="font-serif text-xl font-semibold text-stone-950">{t("basicInformation")}</h3>
+              <InfoHint label={t("basicInformation")} description={t("basicInformationDescription")} />
+            </div>
           </div>
         </div>
 
@@ -170,6 +168,7 @@ export function BookForm({
             >
               <BookOpenText className="size-4 text-stone-400" />
               {t("title")}
+              <span className="text-xs font-normal text-stone-500">({t("required")})</span>
             </label>
 
             <input
@@ -212,6 +211,7 @@ export function BookForm({
             >
               <UserRound className="size-4 text-stone-400" />
               {t("author")}
+              <span className="text-xs font-normal text-stone-500">({t("required")})</span>
             </label>
 
             <input
@@ -251,19 +251,16 @@ export function BookForm({
       <div className="h-px bg-stone-200" />
 
       <section className="space-y-5">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800">
             <CalendarDays className="size-5" />
           </div>
 
           <div>
-            <h3 className="font-serif text-xl font-semibold text-stone-950">
-              {t("publicationDetails")}
-            </h3>
-
-            <p className="mt-1 text-sm leading-6 text-stone-500">
-              {t("publicationDetailsDescription")}
-            </p>
+            <div className="flex items-center gap-1">
+              <h3 className="font-serif text-xl font-semibold text-stone-950">{t("publicationDetails")}</h3>
+              <InfoHint label={t("publicationDetails")} description={t("publicationDetailsDescription")} />
+            </div>
           </div>
         </div>
 
@@ -372,19 +369,16 @@ export function BookForm({
           {t("categories")}
         </legend>
 
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
             <Tags className="size-5" />
           </div>
 
           <div>
-            <h3 className="font-serif text-xl font-semibold text-stone-950">
-              {t("categories")}
-            </h3>
-
-            <p className="mt-1 text-sm leading-6 text-stone-500">
-              {t("categoriesDescription")}
-            </p>
+            <div className="flex items-center gap-1">
+              <h3 className="font-serif text-xl font-semibold text-stone-950">{t("categories")}</h3>
+              <InfoHint label={t("categories")} description={t("categoriesDescription")} />
+            </div>
           </div>
         </div>
 

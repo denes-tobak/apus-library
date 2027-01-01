@@ -22,6 +22,7 @@ import {
 import { AppHeader } from "@/components/layout/app-header";
 import { Button } from "@/components/ui/button";
 import { InfoHint } from "@/components/ui/info-hint";
+import { createLibraryCountFormatter } from "@/lib/books/format-library-count";
 import {
   Card,
   CardContent,
@@ -55,7 +56,7 @@ export default async function DashboardPage() {
   ]);
 
   // Hungarian dashboard counts use the collection's preferred dot grouping.
-  const countFormatter = new Intl.NumberFormat(locale === "hu" ? "de-DE" : locale);
+  const countFormatter = createLibraryCountFormatter(locale);
   const formatCount = (value: number) => countFormatter.format(value);
   const formatMaintenanceCount = (value: number) => locale === "hu" ? formatCount(value) : value;
 
@@ -238,7 +239,7 @@ export default async function DashboardPage() {
                       <CardDescription className="flex items-center gap-1 font-medium text-stone-600">
                         <span>{statistic.label}</span>
                         <InfoHint
-                          label={t("statisticHelp", { statistic: statistic.label })}
+                          label={statistic.label}
                           description={statistic.description}
                         />
                       </CardDescription>

@@ -1,4 +1,7 @@
 {
+  "Common": {
+    "infoAbout": "About {label}"
+  },
   "Language": {
     "hungarian": "Magyar",
     "english": "English"
@@ -32,7 +35,6 @@
   "totalBooks": "Total books",
   "totalBooksDescription": "Books currently stored in the library.",
   "uniqueAuthors": "Authors",
-  "statisticHelp": "About {statistic}",
   "uniqueAuthorsDescription": "Authors represented in the collection.",
   "categories": "Categories",
   "categoriesDescription": "Categories currently in use.",
@@ -108,7 +110,7 @@
 "EditBook": {
   "backToBook": "Back to book",
   "eyebrow": "Edit library record",
-  "title": "Refine this book record.",
+  "title": "Edit book",
   "description": "Correct or expand the details so the collection remains accurate, organized and easy to search.",
   "editing": "Currently editing",
   "publicationYear": "Publication year",
@@ -121,6 +123,7 @@
   "saveChanges": "Save changes"
 },
 "BookForm": {
+  "required": "required",
   "basicInformation": "Basic information",
   "basicInformationDescription": "The essential details used to identify this book.",
   "title": "Title",
@@ -157,7 +160,7 @@
 "AddBook": {
   "backToBooks": "Back to books",
   "eyebrow": "New library record",
-  "heroTitle": "Add another story to the collection.",
+  "heroTitle": "Add book",
   "heroDescription": "Record the book's essential details and categories. Any missing information can be completed later.",
   "tipsTitle": "Helpful information",
   "tipOne": "The title and author are required.",
@@ -190,6 +193,13 @@
   "sortYearDesc": "Publication year: newest",
   "sortYearAsc": "Publication year: oldest",
   "categoryFilter": "Filter by category",
+  "chooseCategories": "Select categories",
+  "categorySelected": "{count} selected",
+  "searchCategories": "Search categories...",
+  "noCategoryMatches": "No matching categories.",
+  "clearCategories": "Clear selection",
+  "applyCategories": "Apply",
+  "removeCategory": "Remove {category} filter",
   "categoryFilterDescription": "Books matching any selected category are shown.",
   "clearFilters": "Clear filters",
   "uncategorized": "Uncategorized",

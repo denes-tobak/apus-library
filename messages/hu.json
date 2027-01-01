@@ -1,4 +1,7 @@
 {
+  "Common": {
+    "infoAbout": "Információ: {label}"
+  },
   "Language": {
     "hungarian": "Magyar",
     "english": "English"
@@ -32,7 +35,6 @@
   "totalBooks": "Összes könyv",
   "totalBooksDescription": "A könyvtárban jelenleg tárolt könyvek.",
   "uniqueAuthors": "Szerzők",
-  "statisticHelp": "Információ: {statistic}",
   "uniqueAuthorsDescription": "A gyűjteményben szereplő szerzők.",
   "categories": "Kategóriák",
   "categoriesDescription": "A jelenleg használt kategóriák.",
@@ -108,7 +110,7 @@
 "EditBook": {
   "backToBook": "Vissza a könyvhöz",
   "eyebrow": "Könyvadatlap szerkesztése",
-  "title": "Frissítsd a könyv adatait.",
+  "title": "Könyv szerkesztése",
   "description": "Pontosítsd vagy egészítsd ki az adatlapot, hogy a gyűjtemény rendezett és könnyen kereshető maradjon.",
   "editing": "Szerkesztés alatt",
   "publicationYear": "Megjelenés éve",
@@ -121,6 +123,7 @@
   "saveChanges": "Változtatások mentése"
 },
 "BookForm": {
+  "required": "kötelező",
   "basicInformation": "Alapadatok",
   "basicInformationDescription": "A könyv azonosításához szükséges legfontosabb adatok.",
   "title": "Cím",
@@ -157,7 +160,7 @@
 "AddBook": {
   "backToBooks": "Vissza a könyvekhez",
   "eyebrow": "Új könyvtári adatlap",
-  "heroTitle": "Adj új történetet a gyűjteményhez.",
+  "heroTitle": "Könyv hozzáadása",
   "heroDescription": "Rögzítsd a könyv alapadatait és kategóriáit. A hiányzó információkat később is bármikor kiegészítheted.",
   "tipsTitle": "Hasznos tudnivalók",
   "tipOne": "A cím és a szerző megadása kötelező.",
@@ -190,6 +193,13 @@
   "sortYearDesc": "Megjelenés éve: legújabb",
   "sortYearAsc": "Megjelenés éve: legrégebbi",
   "categoryFilter": "Szűrés kategória szerint",
+  "chooseCategories": "Kategóriák kiválasztása",
+  "categorySelected": "{count} kategória kiválasztva",
+  "searchCategories": "Kategóriák keresése...",
+  "noCategoryMatches": "Nincs találat.",
+  "clearCategories": "Kijelölés törlése",
+  "applyCategories": "Alkalmaz",
+  "removeCategory": "{category} szűrő eltávolítása",
   "categoryFilterDescription": "A kiválasztott kategóriák bármelyikébe tartozó könyvek megjelennek.",
   "clearFilters": "Szűrők törlése",
   "uncategorized": "Kategória nélkül",

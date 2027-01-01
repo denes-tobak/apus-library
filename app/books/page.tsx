@@ -4,15 +4,15 @@ import {
   Download,
   LibraryBig,
   Plus,
-  Sparkles,
 } from "lucide-react";
 import {
-  getFormatter,
+  getLocale,
   getTranslations,
 } from "next-intl/server";
 
 import { BookList } from "@/components/books/book-list";
 import { Button } from "@/components/ui/button";
+import { createLibraryCountFormatter } from "@/lib/books/format-library-count";
 import {
   isBookSortOption,
   type BookSortOption,
@@ -85,7 +85,7 @@ export default async function BooksPage({
     booksResult,
     categoriesResult,
     t,
-    format,
+    locale,
   ] = await Promise.all([
     getBooks({
       page,
@@ -95,17 +95,18 @@ export default async function BooksPage({
     }),
     getBookCategories(),
     getTranslations("Books"),
-    getFormatter(),
+    getLocale(),
   ]);
 
+  const countFormatter = createLibraryCountFormatter(locale);
   const exportParams = new URLSearchParams({ sort: sortOption });
   if (searchTerm) exportParams.set("search", searchTerm);
   selectedCategories.forEach(category => exportParams.append("category", category));
 
   return (
     <main className="min-h-screen bg-[#f3efe7] text-stone-950">
-      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className="relative mb-8 overflow-hidden rounded-[2rem] border border-amber-950/10 bg-[#17231f] text-white shadow-[0_28px_80px_-42px_rgba(28,25,23,0.9)]">
+      <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="relative mb-5 overflow-hidden rounded-[2rem] border border-amber-950/10 bg-[#17231f] text-white shadow-[0_28px_80px_-42px_rgba(28,25,23,0.9)]">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-28 -top-32 size-96 rounded-full border border-white/10" />
             <div className="absolute -right-8 -top-16 size-72 rounded-full border border-white/10" />
@@ -113,27 +114,18 @@ export default async function BooksPage({
             <LibraryBig className="absolute -bottom-20 right-8 size-80 rotate-6 text-white/[0.035]" />
           </div>
 
-          <div className="relative flex flex-col gap-8 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+          <div className="relative flex flex-col gap-4 px-6 py-6 sm:px-8 sm:py-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-white/5 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-amber-100">
-                <Sparkles className="size-3.5" />
-                {t("eyebrow")}
-              </div>
-
-              <h1 className="mt-5 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+              <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
                 {t("title")}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base leading-7 text-stone-300">
-                {t("description")}
-              </p>
-
               {!booksResult.error && (
-                <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-stone-200">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-stone-200">
                   <BookOpen className="size-4 text-amber-100" />
 
                   {t("bookCount", {
-                    count: format.number(
+                    count: countFormatter.format(
                       booksResult.totalCount,
                     ),
                   })}
