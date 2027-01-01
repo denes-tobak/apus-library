@@ -7,13 +7,13 @@ import {
   CalendarDays,
   Hash,
   PencilLine,
-  Sparkles,
   Tags,
 } from "lucide-react";
 
 import { BookCoverForm } from "@/components/books/book-cover-form";
 import { BookForm } from "@/components/books/book-form";
 import { Button } from "@/components/ui/button";
+import { InfoHint } from "@/components/ui/info-hint";
 import { getBookCoverUrl } from "@/lib/books/get-book-cover-url";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +22,6 @@ import {
   removeBookCover,
   uploadBookCover,
 } from "./cover-actions";
-import { BookCover } from "@/components/books/book-cover";
 
 type EditBookPageProps = {
   params: Promise<{
@@ -106,7 +105,7 @@ export default async function EditBookPage({
       : t("notPartOfSeries");
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 pb-12 sm:px-6 sm:py-8 lg:px-8">
       <div className="rounded-2xl border border-amber-950/10 bg-white/90 p-3 shadow-[0_16px_45px_-32px_rgba(41,37,36,0.65)] backdrop-blur">
         <Button
           asChild
@@ -130,64 +129,29 @@ export default async function EditBookPage({
           <PencilLine className="absolute -bottom-16 right-10 size-72 rotate-6 text-white/[0.035]" />
         </div>
 
-        <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-center lg:gap-12 lg:p-12">
+        <div className="relative p-6 sm:p-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-white/5 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-amber-100">
-              <Sparkles className="size-3.5" />
-              {t("eyebrow")}
-            </div>
-
-            <h1 className="mt-5 font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               {t("title")}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
-              {t("description")}
+            <p className="mt-3 break-words text-base text-stone-300 sm:text-lg">
+              {book.title} · {book.author}
             </p>
           </div>
 
-          <div className="hidden justify-self-end lg:block">
-            <div className="relative aspect-[3/4] w-40 overflow-hidden rounded-r-2xl rounded-l-md border border-amber-100/20 bg-gradient-to-br from-amber-100 via-amber-50 to-stone-200 shadow-[16px_22px_45px_-18px_rgba(0,0,0,0.75)]">
-              <div className="absolute inset-y-0 left-0 w-3 border-r border-amber-950/20 bg-amber-900/20" />
 
-              <div className="absolute inset-x-5 top-6 h-px bg-amber-950/20" />
-              <div className="absolute inset-x-5 bottom-6 h-px bg-amber-950/20" />
-
-              <div className="flex h-full flex-col items-center justify-center px-6 text-center text-stone-900">
-               <div className="mx-auto w-full max-w-[210px] lg:mx-0">
-  <BookCover
-    title={book.title ?? ""}
-    author={book.author ?? ""}
-    coverPath={book.cover_path}
-    variant="details"
-  />
-</div>
-
-                <p className="mt-5 line-clamp-3 font-serif text-base font-semibold leading-tight">
-                  {book.title}
-                </p>
-
-                <p className="mt-2 line-clamp-2 text-xs text-stone-600">
-                  {book.author}
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
         <aside className="h-fit overflow-hidden rounded-3xl border border-amber-950/10 bg-[#fffdf8] shadow-[0_20px_60px_-38px_rgba(41,37,36,0.55)]">
-          <div className="border-b border-stone-200 px-6 py-6">
+          <div className="border-b border-stone-200 px-5 py-4">
             <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
               <BookOpen className="size-5" />
             </div>
 
-            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-stone-400">
-              {t("editing")}
-            </p>
-
-            <h2 className="mt-2 font-serif text-2xl font-semibold leading-tight text-stone-950">
+            <h2 className="mt-3 font-serif text-xl font-semibold leading-tight text-stone-950">
               {book.title}
             </h2>
 
@@ -258,20 +222,17 @@ export default async function EditBookPage({
           </div>
 
           <div className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white shadow-[0_24px_70px_-40px_rgba(41,37,36,0.6)]">
-            <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-6 sm:px-8">
+            <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-4 sm:px-8">
               <div className="flex items-start gap-3">
                 <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#17231f] text-amber-100">
                   <PencilLine className="size-5" />
                 </div>
 
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-stone-950">
-                    {t("formTitle")}
-                  </h2>
-
-                  <p className="mt-1 text-sm leading-6 text-stone-500">
-                    {t("formDescription")}
-                  </p>
+                  <div className="flex items-center gap-1">
+                    <h2 className="font-serif text-2xl font-semibold text-stone-950">{t("formTitle")}</h2>
+                    <InfoHint label={t("formTitle")} description={t("formDescription")} />
+                  </div>
                 </div>
               </div>
             </div>

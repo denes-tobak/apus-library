@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ClipboardList, Copy, ExternalLink, ImageOff, Tags, UsersRound, Wrench } from "lucide-react";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { AuthorVariantCard } from "@/components/books/author-variant-card";
 import { MaintenanceRefreshButton } from "@/components/books/maintenance-refresh-button";
 import { DeleteBookButton } from "@/components/books/delete-book-button";
 import { Button } from "@/components/ui/button";
+import { createLibraryCountFormatter } from "@/lib/books/format-library-count";
 import { createClient } from "@/lib/supabase/server";
 import { basicBookIssues, MAINTENANCE_VIEWS, maintenanceHref, parseMaintenanceView } from "@/lib/books/maintenance";
 import { getMaintenanceOverview } from "@/services/books/get-maintenance-overview";
@@ -16,8 +17,8 @@ const icons = { duplicates: Copy, covers: ImageOff, years: CalendarDays, categor
 const editAnchors = { covers: "book-cover", years: "published_year", categories: "book-categories", details: "title" };
 
 export default async function MaintenancePage({ searchParams }: { searchParams: Promise<{ page?: string | string[]; view?: string | string[] }> }) {
-  const [supabase, t, format, locale, params] = await Promise.all([
-    createClient(), getTranslations("Maintenance"), getFormatter(), getLocale(), searchParams,
+  const [supabase, t, locale, params] = await Promise.all([
+    createClient(), getTranslations("Maintenance"), getLocale(), searchParams,
   ]);
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -45,26 +46,28 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
   const visibleAuthors = authorGroups.slice(offset, offset + PAGE_SIZE);
   const totalBooks = groups.reduce((sum, group) => sum + group.books.length, 0);
   const ActiveIcon = icons[view];
+  const countFormatter = createLibraryCountFormatter(locale);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 pb-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 pb-16 sm:px-6 lg:px-8">
       <Button asChild variant="outline" className="h-11 rounded-xl bg-white">
         <Link href="/dashboard"><ArrowLeft className="size-4" />{t("back")}</Link>
       </Button>
-      <header className="rounded-3xl bg-[#17231f] p-6 text-white shadow-lg sm:p-10">
-        <Wrench className="mb-4 size-8 text-amber-100" />
-        <h1 className="font-serif text-3xl font-semibold sm:text-5xl">{t("title")}</h1>
-        <p className="mt-3 max-w-2xl text-stone-300">{t("description")}</p>
+      <header className="rounded-3xl bg-[#17231f] p-6 text-white shadow-lg sm:p-8">
+        <div className="flex items-center gap-3">
+          <Wrench className="size-7 shrink-0 text-amber-100" aria-hidden="true" />
+          <h1 className="font-serif text-3xl font-semibold sm:text-4xl">{t("title")}</h1>
+        </div>
       </header>
       <nav aria-label={t("viewsLabel")} className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {MAINTENANCE_VIEWS.map((item) => {
           const Icon = icons[item];
           const count = item === "duplicates" ? overview?.duplicateGroups.length : item === "authors" ? overview?.authorGroups.length : overview?.missing[item].length;
           return <Link key={item} href={maintenanceHref(item)} prefetch={false} aria-current={view === item ? "page" : undefined}
-            className={`rounded-2xl border-2 p-4 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:p-5 ${view === item ? "border-amber-600 bg-amber-100 shadow-sm text-amber-950" : "border-stone-200 bg-white hover:border-amber-300"}`}>
-            <Icon className="mb-3 size-6 text-amber-800" />
+            className={`rounded-2xl border-2 p-3.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:p-4 ${view === item ? "border-amber-600 bg-amber-100 shadow-sm text-amber-950" : "border-stone-200 bg-white hover:border-amber-300"}`}>
+            <Icon className="mb-2 size-5 text-amber-800" />
             <p className="text-sm font-semibold">{t(`views.${item}`)}</p>
-            <p className="mt-2 font-serif text-3xl font-semibold tabular-nums">{count === undefined ? "—" : format.number(count)}</p>
+            <p className="mt-1 font-serif text-3xl font-semibold tabular-nums">{count === undefined ? "—" : countFormatter.format(count)}</p>
           </Link>;
         })}
       </nav>
@@ -82,8 +85,8 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
             {view === "duplicates" ? (
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-amber-200 bg-white p-5"><p className="text-sm text-stone-600">{t("groups")}</p><p className="mt-2 font-serif text-4xl font-semibold">{format.number(groups.length)}</p></div>
-                  <div className="rounded-2xl border border-amber-200 bg-white p-5"><p className="text-sm text-stone-600">{t("booksInGroups")}</p><p className="mt-2 font-serif text-4xl font-semibold">{format.number(totalBooks)}</p></div>
+                  <div className="rounded-2xl border border-amber-200 bg-white p-5"><p className="text-sm text-stone-600">{t("groups")}</p><p className="mt-2 font-serif text-4xl font-semibold">{countFormatter.format(groups.length)}</p></div>
+                  <div className="rounded-2xl border border-amber-200 bg-white p-5"><p className="text-sm text-stone-600">{t("booksInGroups")}</p><p className="mt-2 font-serif text-4xl font-semibold">{countFormatter.format(totalBooks)}</p></div>
                 </div>
                 <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t("warning")}</p>
                 {visibleGroups.map((group) => (
@@ -125,7 +128,7 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
                 </ul>
               </>
             )}
-            <p className="text-sm text-stone-600">{t("showingRange", { first: offset + 1, last: Math.min(offset + PAGE_SIZE, total), total })}</p>
+            <p className="text-sm text-stone-600">{t("showingRange", { first: countFormatter.format(offset + 1), last: countFormatter.format(Math.min(offset + PAGE_SIZE, total)), total: countFormatter.format(total) })}</p>
             {totalPages > 1 && <nav aria-label={t("paginationGeneral")} className="flex items-center justify-between gap-3">
               {page > 1 ? <Button asChild variant="outline"><Link href={maintenanceHref(view, page - 1)} prefetch={false}><ArrowLeft className="size-4" />{t("previous")}</Link></Button> : <span />}
               <span className="text-sm text-stone-600">{t("pageOf", { page, totalPages })}</span>

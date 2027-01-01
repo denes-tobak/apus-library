@@ -8,7 +8,6 @@ import {
   Hash,
   Layers3,
   Pencil,
-  Sparkles,
   Tags,
   UserRound,
 } from "lucide-react";
@@ -20,6 +19,7 @@ import {
 import { BookCover } from "@/components/books/book-cover";
 import { DeleteBookButton } from "@/components/books/delete-book-button";
 import { Button } from "@/components/ui/button";
+import { InfoHint } from "@/components/ui/info-hint";
 import { createClient } from "@/lib/supabase/server";
 
 type BookDetailsPageProps = {
@@ -121,7 +121,7 @@ export default async function BookDetailsPage({
     : createdDate;
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 pb-12 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex flex-col gap-3 rounded-2xl border border-amber-950/10 bg-white/90 p-3 shadow-[0_16px_45px_-32px_rgba(41,37,36,0.65)] backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <Button
           asChild
@@ -163,8 +163,8 @@ export default async function BookDetailsPage({
           <BookOpen className="absolute -bottom-14 right-8 size-72 rotate-6 text-white/[0.035]" />
         </div>
 
-        <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-12 lg:p-12">
-          <div className="mx-auto w-full max-w-[210px] lg:mx-0">
+        <div className="relative grid gap-5 p-6 sm:p-8 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-8">
+          <div className="mx-auto w-full max-w-[180px] lg:mx-0">
             <BookCover
               title={book.title}
               author={book.author}
@@ -174,12 +174,7 @@ export default async function BookDetailsPage({
           </div>
 
           <div className="flex min-w-0 flex-col justify-center">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200/20 bg-white/5 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-amber-100">
-              <Sparkles className="size-3.5" />
-              {t("eyebrow")}
-            </div>
-
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               {book.title}
             </h1>
 
@@ -188,7 +183,7 @@ export default async function BookDetailsPage({
               <span>{book.author}</span>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5">
                 <CalendarDays className="size-4 text-amber-100" />
 
@@ -218,8 +213,8 @@ export default async function BookDetailsPage({
               </div>
             </div>
 
-            <div className="mt-7">
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-stone-400">
+            <div className="mt-4">
+              <p className="mb-2 text-sm font-medium text-stone-300">
                 {t("categories")}
               </p>
 
@@ -249,22 +244,19 @@ export default async function BookDetailsPage({
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.55fr)]">
+      <section className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.55fr)]">
         <div className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white shadow-[0_20px_60px_-38px_rgba(41,37,36,0.5)]">
-          <div className="border-b border-stone-200 bg-stone-50/70 px-6 py-5">
+          <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-4">
             <div className="flex items-start gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#17231f] text-amber-100">
                 <Layers3 className="size-5" />
               </div>
 
               <div>
-                <h2 className="font-serif text-xl font-semibold text-stone-950">
-                  {t("catalogDetails")}
-                </h2>
-
-                <p className="mt-1 text-sm text-stone-500">
-                  {t("catalogDescription")}
-                </p>
+                <div className="flex items-center gap-1">
+                  <h2 className="font-serif text-xl font-semibold text-stone-950">{t("catalogDetails")}</h2>
+                  <InfoHint label={t("catalogDetails")} description={t("catalogDescription")} />
+                </div>
               </div>
             </div>
           </div>
@@ -337,13 +329,10 @@ export default async function BookDetailsPage({
               <Clock3 className="size-5" />
             </div>
 
-            <h2 className="mt-4 font-serif text-xl font-semibold text-stone-950">
-              {t("recordHistory")}
-            </h2>
-
-            <p className="mt-1 text-sm leading-6 text-stone-500">
-              {t("recordHistoryDescription")}
-            </p>
+            <div className="flex items-center gap-1">
+              <h2 className="mt-3 font-serif text-xl font-semibold text-stone-950">{t("recordHistory")}</h2>
+              <InfoHint label={t("recordHistory")} description={t("recordHistoryDescription")} />
+            </div>
           </div>
 
           <dl className="divide-y divide-stone-200">

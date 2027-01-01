@@ -23,7 +23,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  useFormatter,
   useLocale,
   useTranslations,
 } from "next-intl";
@@ -36,6 +35,8 @@ import {
 import { BookPagination } from "@/components/books/book-pagination";
 import { BookSearch } from "@/components/books/book-search";
 import { Button } from "@/components/ui/button";
+import { createLibraryCountFormatter } from "@/lib/books/format-library-count";
+import { InfoHint } from "@/components/ui/info-hint";
 import {
   UNCATEGORIZED_FILTER,
   type BookSortOption,
@@ -118,7 +119,7 @@ export function BookList({
   const locale = useLocale();
   const t = useTranslations("Books");
   const categoryT = useTranslations("Categories");
-  const format = useFormatter();
+  const countFormatter = createLibraryCountFormatter(locale);
   const view = useSyncExternalStore(subscribeView, getView, getServerView);
 
   const query = searchParams.toString();
@@ -356,25 +357,22 @@ export function BookList({
       className="space-y-6"
     >
       <section className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white shadow-[0_22px_65px_-40px_rgba(41,37,36,0.55)]">
-        <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-5 sm:px-6">
+        <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-3.5 sm:px-6">
           <div className="flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#17231f] text-amber-100">
               <SlidersHorizontal className="size-5" />
             </div>
 
             <div>
-              <h2 className="font-serif text-xl font-semibold text-stone-950">
-                {t("filtersTitle")}
-              </h2>
-
-              <p className="mt-1 text-sm text-stone-500">
-                {t("filtersDescription")}
-              </p>
+              <div className="flex items-center gap-1">
+                <h2 className="font-serif text-xl font-semibold text-stone-950">{t("filtersTitle")}</h2>
+                <InfoHint label={t("filtersTitle")} description={t("filtersDescription")} />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="space-y-6 p-5 sm:p-6">
+        <div className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-col gap-3 lg:flex-row">
             <div className="flex-1">
               <BookSearch
@@ -422,18 +420,11 @@ export function BookList({
 
           {(categories.length > 0 ||
             uncategorizedCount > 0) && (
-            <div className="space-y-4 border-t border-stone-200 pt-5">
+            <div className="space-y-3 border-t border-stone-200 pt-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-medium text-stone-900">
-                    {t("categoryFilter")}
-                  </p>
-
-                  <p className="mt-1 text-sm text-stone-500">
-                    {t(
-                      "categoryFilterDescription",
-                    )}
-                  </p>
+                <div className="flex items-center gap-1">
+                  <p className="font-medium text-stone-900">{t("categoryFilter")}</p>
+                  <InfoHint label={t("categoryFilter")} description={t("categoryFilterDescription")} />
                 </div>
 
                 {hasActiveFilters && (
@@ -485,7 +476,7 @@ export function BookList({
                               : "rounded-full bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500"
                           }
                         >
-                          {format.number(
+                          {countFormatter.format(
                             category.bookCount,
                           )}
                         </span>
@@ -516,7 +507,7 @@ export function BookList({
                     {t("uncategorized")}
 
                     <span className="rounded-full bg-current/10 px-1.5 py-0.5 text-xs opacity-70">
-                      {format.number(
+                      {countFormatter.format(
                         uncategorizedCount,
                       )}
                     </span>
@@ -533,13 +524,13 @@ export function BookList({
           {totalCount === 0
             ? t("resultsZero")
             : t("resultsRange", {
-                first: format.number(
+                first: countFormatter.format(
                   firstVisibleBook,
                 ),
-                last: format.number(
+                last: countFormatter.format(
                   lastVisibleBook,
                 ),
-                total: format.number(
+                total: countFormatter.format(
                   totalCount,
                 ),
               })}
