@@ -24,14 +24,15 @@
   "Navigation": {
   "dashboard": "Dashboard",
   "books": "Books",
-  "logout": "Logout"
+  "logout": "Logout",
+  "personalCollection": "Personal collection"
 },
 "Dashboard": {
   "welcomeBack": "Welcome back",
   "totalBooks": "Total books",
   "totalBooksDescription": "Books currently stored in the library.",
-  "uniqueAuthors": "Unique authors",
-  "uniqueAuthorsDescription": "Different authors represented in the collection.",
+  "uniqueAuthors": "Authors",
+  "uniqueAuthorsDescription": "Authors represented in the collection.",
   "categories": "Categories",
   "categoriesDescription": "Categories currently in use.",
   "uncategorized": "Uncategorized",
@@ -43,7 +44,7 @@
   "browseLibrary": "Browse library",
   "addBook": "Add book",
   "eyebrow": "Personal library",
-"heroTitle": "A home for every story.",
+"heroTitle": "A home for every story",
 "heroDescription": "{books} books and {authors} authors, organized into one beautiful and searchable collection.",
 "collectionProgress": "Categorization progress",
 "collectionProgressDescription": "{categorized} of {total} books currently have a category.",

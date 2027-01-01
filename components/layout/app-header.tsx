@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LibraryBig } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import { HeaderNavigation } from "@/components/layout/header-navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -10,10 +11,11 @@ type AppHeaderProps = {
   email: string;
 };
 
-export function AppHeader({
+export async function AppHeader({
   displayName,
   email,
 }: AppHeaderProps) {
+  const t = await getTranslations("Navigation");
   const initial =
     displayName.trim().charAt(0).toUpperCase() || "U";
 
@@ -34,7 +36,7 @@ export function AppHeader({
             </p>
 
             <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-amber-100/55">
-              Personal collection
+              {t("personalCollection")}
             </p>
           </div>
         </Link>
