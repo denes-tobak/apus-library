@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   useTransition,
@@ -34,6 +35,7 @@ import {
 
 import { BookPagination } from "@/components/books/book-pagination";
 import { BookSearch } from "@/components/books/book-search";
+import { CategoryFilter } from "@/components/books/category-filter";
 import { Button } from "@/components/ui/button";
 import { createLibraryCountFormatter } from "@/lib/books/format-library-count";
 import { InfoHint } from "@/components/ui/info-hint";
@@ -166,6 +168,7 @@ export function BookList({
   const [searchValue, setSearchValue] =
     useState(searchTerm);
 
+  const searchTimeout = useRef<number | null>(null);
   const [isPending, startTransition] =
     useTransition();
 
@@ -246,6 +249,7 @@ export function BookList({
     }
 
     const timeout = window.setTimeout(() => {
+      searchTimeout.current = null;
       const params = new URLSearchParams(
         searchParams.toString(),
       );
@@ -264,8 +268,11 @@ export function BookList({
       navigate(params, "replace");
     }, 350);
 
-    return () =>
+    searchTimeout.current = timeout;
+    return () => {
       window.clearTimeout(timeout);
+      if (searchTimeout.current === timeout) searchTimeout.current = null;
+    };
   }, [
     navigate,
     searchParams,
@@ -305,33 +312,19 @@ export function BookList({
     navigate(params, "push");
   }
 
-  function toggleCategory(category: string) {
-    const nextCategories =
-      selectedCategories.includes(category)
-        ? selectedCategories.filter(
-            (selectedCategory) =>
-              selectedCategory !== category,
-          )
-        : [
-            ...selectedCategories,
-            category,
-          ];
-
-    const params = new URLSearchParams(
-      searchParams.toString(),
-    );
+  function changeCategories(nextCategories: string[]) {
+    // Apply the current search together with the selected categories in one URL update.
+    if (searchTimeout.current !== null) {
+      window.clearTimeout(searchTimeout.current);
+      searchTimeout.current = null;
+    }
+    const params = new URLSearchParams(searchParams.toString());
+    const normalizedSearch = searchValue.trim();
+    if (normalizedSearch) params.set("search", normalizedSearch);
+    else params.delete("search");
 
     params.delete("category");
-
-    nextCategories.forEach(
-      (selectedCategory) => {
-        params.append(
-          "category",
-          selectedCategory,
-        );
-      },
-    );
-
+    nextCategories.forEach((category) => params.append("category", category));
     params.delete("page");
 
     navigate(params, "push");
@@ -419,7 +412,8 @@ export function BookList({
           </div>
 
           {(categories.length > 0 ||
-            uncategorizedCount > 0) && (
+            uncategorizedCount > 0 ||
+            selectedCategories.length > 0) && (
             <div className="space-y-3 border-t border-stone-200 pt-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-1">
@@ -441,79 +435,22 @@ export function BookList({
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                {sortedCategories.map(
-                  (category) => {
-                    const isSelected =
-                      selectedCategories.includes(
-                        category.name,
-                      );
-
-                    return (
-                      <button
-                        key={category.name}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() =>
-                          toggleCategory(
-                            category.name,
-                          )
-                        }
-                        className={
-                          isSelected
-                            ? "inline-flex items-center gap-2 rounded-full border border-[#17231f] bg-[#17231f] px-3.5 py-2 text-sm font-medium text-amber-50 shadow-sm transition hover:bg-[#22312b]"
-                            : "inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-700 transition hover:border-amber-400 hover:bg-amber-50 hover:text-amber-950"
-                        }
-                      >
-                        {getCategoryLabel(
-                          category.name,
-                        )}
-
-                        <span
-                          className={
-                            isSelected
-                              ? "rounded-full bg-white/10 px-1.5 py-0.5 text-xs text-amber-100"
-                              : "rounded-full bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500"
-                          }
-                        >
-                          {countFormatter.format(
-                            category.bookCount,
-                          )}
-                        </span>
-                      </button>
-                    );
-                  },
-                )}
-
-                {uncategorizedCount > 0 && (
-                  <button
-                    type="button"
-                    aria-pressed={selectedCategories.includes(
-                      UNCATEGORIZED_FILTER,
-                    )}
-                    onClick={() =>
-                      toggleCategory(
-                        UNCATEGORIZED_FILTER,
-                      )
-                    }
-                    className={
-                      selectedCategories.includes(
-                        UNCATEGORIZED_FILTER,
-                      )
-                        ? "inline-flex items-center gap-2 rounded-full border border-[#17231f] bg-[#17231f] px-3.5 py-2 text-sm font-medium text-amber-50 shadow-sm transition hover:bg-[#22312b]"
-                        : "inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-700 transition hover:border-amber-400 hover:bg-amber-50 hover:text-amber-950"
-                    }
-                  >
-                    {t("uncategorized")}
-
-                    <span className="rounded-full bg-current/10 px-1.5 py-0.5 text-xs opacity-70">
-                      {countFormatter.format(
-                        uncategorizedCount,
-                      )}
-                    </span>
-                  </button>
-                )}
-              </div>
+              <CategoryFilter
+                options={[
+                  ...sortedCategories.map((category) => ({
+                    value: category.name,
+                    label: getCategoryLabel(category.name),
+                    count: category.bookCount,
+                  })),
+                  ...(uncategorizedCount > 0
+                    ? [{ value: UNCATEGORIZED_FILTER, label: t("uncategorized"), count: uncategorizedCount }]
+                    : []),
+                ]}
+                selected={selectedCategories}
+                getLabel={(value) => value === UNCATEGORIZED_FILTER ? t("uncategorized") : getCategoryLabel(value)}
+                onChange={changeCategories}
+                disabled={isPending}
+              />
             </div>
           )}
         </div>
