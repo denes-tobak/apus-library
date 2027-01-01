@@ -8,9 +8,8 @@ import {
   Clock3,
   LibraryBig,
   Plus,
-  Sparkles,
   Tags,
-  UserRound,
+  TagX,
   UsersRound,
   Wrench,
 } from "lucide-react";
@@ -161,7 +160,7 @@ export default async function DashboardPage() {
       label: t("uncategorized"),
       value: stats.uncategorized_books,
       description: t("uncategorizedDescription"),
-      icon: UserRound,
+      icon: TagX,
       iconClassName:
         "bg-stone-200 text-stone-700",
     },
@@ -182,18 +181,13 @@ export default async function DashboardPage() {
           <LibraryBig className="absolute -bottom-16 right-10 size-72 rotate-6 text-white/[0.035]" />
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:px-8">
+        <div className="relative mx-auto grid w-full max-w-7xl gap-5 px-4 pt-9 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-8 lg:px-8">
           <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-white/5 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-amber-100">
-              <Sparkles className="size-3.5" />
-              {t("eyebrow")}
-            </div>
-
-            <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               {t("heroTitle")}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
               {t("heroDescription", {
                 books: formatCount(stats.total_books),
                 authors: formatCount(stats.unique_authors),
@@ -266,24 +260,18 @@ export default async function DashboardPage() {
           })}
         </section>
 
-        <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(290px,0.75fr)]">
-          <Card className="overflow-hidden border-amber-950/10 bg-white shadow-[0_20px_60px_-38px_rgba(41,37,36,0.55)]">
-            <CardHeader className="border-b border-stone-200/80 bg-stone-50/70 px-5 py-5 sm:px-6">
+        <section className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(290px,0.75fr)]">
+          <Card className="gap-0 overflow-hidden border-amber-950/10 bg-white py-0 shadow-[0_20px_60px_-38px_rgba(41,37,36,0.55)]">
+            <CardHeader className="border-b border-stone-200/80 bg-stone-50/70 px-5 py-4 sm:px-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#17231f] text-amber-100">
                     <Clock3 className="size-5" />
                   </div>
 
-                  <div>
-                    <CardTitle className="font-serif text-xl">
-                      {t("recentlyAdded")}
-                    </CardTitle>
-
-                    <CardDescription className="mt-1">
-                      {t("recentlyAddedDescription")}
-                    </CardDescription>
-                  </div>
+                  <CardTitle className="font-serif text-xl">
+                    {t("recentlyAdded")}
+                  </CardTitle>
                 </div>
 
                 <Button
@@ -303,16 +291,12 @@ export default async function DashboardPage() {
             <CardContent className="p-0">
               {recentBooks && recentBooks.length > 0 ? (
                 <div className="divide-y divide-stone-200/80">
-                  {recentBooks.map((book, index) => (
+                  {recentBooks.map((book) => (
                     <Link
                       key={book.id}
                       href={`/books/${book.id}`}
-                      className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-amber-50/70 sm:px-6"
+                      className="group flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-amber-50/70 sm:px-6"
                     >
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 font-serif text-sm font-semibold text-stone-500 transition-colors group-hover:border-amber-200 group-hover:bg-amber-100 group-hover:text-amber-900">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-medium text-stone-950">
                           {book.title}
@@ -323,7 +307,7 @@ export default async function DashboardPage() {
                         </p>
                       </div>
 
-                      <span className="hidden shrink-0 text-xs text-stone-400 sm:block">
+                      <span className="hidden shrink-0 text-xs text-stone-500 sm:block">
                         {format.dateTime(
                           new Date(book.created_at),
                           {
@@ -352,7 +336,7 @@ export default async function DashboardPage() {
             </CardContent>
           </Card>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             <Card className="overflow-hidden border-amber-950/10 bg-[#22312b] text-white shadow-[0_20px_60px_-38px_rgba(41,37,36,0.8)]">
               <CardHeader>
                 <div className="flex items-center justify-between gap-4">
@@ -393,10 +377,6 @@ export default async function DashboardPage() {
 
             <Card className="border-amber-950/10 bg-white shadow-[0_20px_60px_-38px_rgba(41,37,36,0.55)]">
               <CardHeader>
-                <CardDescription className="uppercase tracking-[0.16em] text-stone-400">
-                  {t("quickActions")}
-                </CardDescription>
-
                 <CardTitle className="font-serif text-xl">
                   {t("manageCollection")}
                 </CardTitle>
@@ -416,9 +396,6 @@ export default async function DashboardPage() {
                       {t("browseLibrary")}
                     </p>
 
-                    <p className="truncate text-sm text-stone-500">
-                      {t("browseLibraryDescription")}
-                    </p>
                   </div>
 
                   <ChevronRight className="size-4 text-stone-300 group-hover:text-amber-800" />
@@ -437,9 +414,6 @@ export default async function DashboardPage() {
                       {t("addBook")}
                     </p>
 
-                    <p className="truncate text-sm text-stone-500">
-                      {t("addBookDescription")}
-                    </p>
                   </div>
 
                   <ChevronRight className="size-4 text-stone-300 group-hover:text-amber-800" />
