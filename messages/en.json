@@ -276,10 +276,32 @@
     "pageOf": "Page {page} of {totalPages}",
     "scanFailed": "Could not load duplicates. Refresh the page to retry.",
     "summary": "{count, plural, one {# possible duplicate group} other {# possible duplicate groups}}",
-    "summaryUnavailable": "Check for duplicates",
+    "summaryUnavailable": "Check maintenance data",
     "sessionExpired": "Your session has expired. Please sign in again.",
     "changedRecord": "The record has changed or no longer exists. Refresh the page.",
     "noLongerDuplicate": "This is now the only copy in its group. The book was not deleted. Refresh the page.",
-    "deleteFailed": "Could not check or delete the book. Please try again."
+    "deleteFailed": "Could not check or delete the book. Please try again.",
+    "viewsLabel": "Maintenance views",
+    "views": {
+      "duplicates": "Duplicates",
+      "covers": "Missing covers",
+      "years": "Missing publication years",
+      "categories": "Uncategorized"
+    },
+    "missingEmpty": {
+      "covers": "Every book has a cover.",
+      "years": "Every book has a valid publication year.",
+      "categories": "Every book has at least one category."
+    },
+    "fix": {
+      "covers": "Upload cover",
+      "years": "Add publication year",
+      "categories": "Add category"
+    },
+    "overviewFailed": "Could not load maintenance data. Refresh the page to retry.",
+    "editHint": "The editor opens in a new tab. After saving, return here and refresh the list.",
+    "showingRange": "Showing {first}–{last} of {total} results",
+    "paginationGeneral": "Maintenance result pagination",
+    "summaryAll": "{groups, plural, one {# duplicate group} other {# duplicate groups}} · {incomplete, plural, one {# incomplete book} other {# incomplete books}}"
   }
 }

@@ -29,7 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
-import { getDuplicateGroups } from "@/services/books/find-duplicate-books";
+import { getMaintenanceOverview } from "@/services/books/get-maintenance-overview";
 
 type LibraryStatistics = {
   total_books: number;
@@ -57,8 +57,8 @@ export default async function DashboardPage() {
   } = await supabase.auth.getUser();
 
   const maintenanceT = await getTranslations("Maintenance");
-  const duplicateGroupsQuery = user ? getDuplicateGroups(supabase).catch((error) => {
-    console.error("Unable to load duplicate summary:", error);
+  const maintenanceQuery = user ? getMaintenanceOverview(supabase).catch((error) => {
+    console.error("Unable to load maintenance summary:", error);
     return null;
   }) : Promise.resolve(null);
 
@@ -75,11 +75,11 @@ export default async function DashboardPage() {
   const [
     { data: statistics, error: statisticsError },
     { data: recentBooks, error: recentBooksError },
-    duplicateGroups,
+    maintenance,
   ] = await Promise.all([
     statisticsQuery,
     recentBooksQuery,
-    duplicateGroupsQuery,
+    maintenanceQuery,
   ]);
 
   if (statisticsError) {
@@ -442,7 +442,7 @@ export default async function DashboardPage() {
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900"><Wrench className="size-5" /></div>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{maintenanceT("title")}</p>
-                    <p className="text-sm text-stone-600">{duplicateGroups === null ? maintenanceT("summaryUnavailable") : maintenanceT("summary", { count: duplicateGroups.length })}</p>
+                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: maintenance.duplicateGroups.length, incomplete: maintenance.incompleteCount })}</p>
                   </div>
                   <ChevronRight className="size-4 shrink-0 text-amber-800" />
                 </Link>

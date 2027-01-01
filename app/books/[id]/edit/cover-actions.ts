@@ -18,6 +18,7 @@ const FILE_EXTENSIONS: Record<string, string> = {
 function revalidateBookPages(bookId: number) {
   revalidatePath("/dashboard");
   revalidatePath("/books");
+  revalidatePath("/books/maintenance");
   revalidatePath(`/books/${bookId}`);
   revalidatePath(`/books/${bookId}/edit`);
 }
