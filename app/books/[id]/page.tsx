@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 
 type BookDetailsPageProps = {
+  searchParams: Promise<{ from?: string | string[] }>;
   params: Promise<{
     id: string;
   }>;
@@ -30,8 +31,16 @@ type BookDetailsPageProps = {
 
 export default async function BookDetailsPage({
   params,
+  searchParams,
 }: BookDetailsPageProps) {
   const { id } = await params;
+  const { from } = await searchParams;
+  // Only accept the library route, never an external redirect.
+  const backHref = typeof from === "string" &&
+    (from === "/books" || from.startsWith("/books?")) &&
+    !/[\\\r\n]/.test(from)
+    ? from
+    : "/books";
   const bookId = Number(id);
 
   if (!Number.isInteger(bookId) || bookId < 1) {
@@ -119,7 +128,7 @@ export default async function BookDetailsPage({
           variant="outline"
           className="h-11 w-fit rounded-xl border-stone-200 bg-white px-4 text-stone-700 shadow-sm hover:border-amber-300 hover:bg-amber-50 hover:text-amber-950"
         >
-          <Link href="/books">
+          <Link href={backHref}>
             <ArrowLeft className="size-4" />
             {t("backToBooks")}
           </Link>
