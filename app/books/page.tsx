@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   BookOpen,
+  Download,
   LibraryBig,
   Plus,
   Sparkles,
@@ -97,6 +98,10 @@ export default async function BooksPage({
     getFormatter(),
   ]);
 
+  const exportParams = new URLSearchParams({ sort: sortOption });
+  if (searchTerm) exportParams.set("search", searchTerm);
+  selectedCategories.forEach(category => exportParams.append("category", category));
+
   return (
     <main className="min-h-screen bg-[#f3efe7] text-stone-950">
       <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -163,6 +168,16 @@ export default async function BooksPage({
               </div>
             )}
 
+            <div className="mb-4 flex flex-wrap justify-end gap-3">
+              <a href="/books/export" download className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-amber-50">
+                <Download className="size-4" />{t("exportAll")}
+              </a>
+              {(searchTerm || selectedCategories.length > 0) && (
+                <a href={`/books/export?${exportParams.toString()}`} download className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-amber-50">
+                  <Download className="size-4" />{t("exportFiltered")}
+                </a>
+              )}
+            </div>
             <BookList
               books={booksResult.books}
               totalCount={booksResult.totalCount}
