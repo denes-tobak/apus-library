@@ -108,6 +108,7 @@ export async function addBook(
 
   revalidatePath("/dashboard");
   revalidatePath("/books");
+  revalidatePath("/books/maintenance");
 
   redirect(`/books/${book.id}`);
 }
