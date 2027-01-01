@@ -22,6 +22,7 @@ import {
 
 import { AppHeader } from "@/components/layout/app-header";
 import { Button } from "@/components/ui/button";
+import { InfoHint } from "@/components/ui/info-hint";
 import {
   Card,
   CardContent,
@@ -228,40 +229,38 @@ export default async function DashboardPage() {
       </section>
 
       <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <section className="relative z-10 -mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="relative z-10 -mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {statisticCards.map((statistic) => {
             const Icon = statistic.icon;
 
             return (
               <Card
                 key={statistic.label}
-                className="group border-amber-950/10 bg-white/95 shadow-[0_18px_50px_-28px_rgba(41,37,36,0.45)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_rgba(41,37,36,0.55)]"
+                className="group gap-0 border-amber-950/10 bg-white/95 shadow-[0_18px_50px_-28px_rgba(41,37,36,0.45)] backdrop-blur"
               >
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <CardDescription className="font-medium text-stone-500">
-                        {statistic.label}
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <CardDescription className="flex items-center gap-1 font-medium text-stone-600">
+                        <span>{statistic.label}</span>
+                        <InfoHint
+                          label={t("statisticHelp", { statistic: statistic.label })}
+                          description={statistic.description}
+                        />
                       </CardDescription>
 
-                      <CardTitle className="mt-2 font-serif text-4xl font-semibold tracking-tight text-stone-950">
+                      <CardTitle className="mt-1 font-serif text-4xl font-semibold tabular-nums tracking-tight text-stone-950">
                         {formatCount(statistic.value)}
                       </CardTitle>
                     </div>
 
                     <div
-                      className={`flex size-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 ${statistic.iconClassName}`}
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-2xl ${statistic.iconClassName}`}
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-5" aria-hidden="true" />
                     </div>
                   </div>
                 </CardHeader>
-
-                <CardContent>
-                  <p className="text-sm leading-6 text-stone-500">
-                    {statistic.description}
-                  </p>
-                </CardContent>
               </Card>
             );
           })}
