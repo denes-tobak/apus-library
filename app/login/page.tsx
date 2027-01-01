@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { BookOpenText, Library, Loader2 } from "lucide-react";
@@ -14,6 +15,7 @@ const inputClassName =
 
 export default function LoginPage() {
   const t = useTranslations("Login");
+  const passwordT = useTranslations("Password");
   const router = useRouter();
 
   const [errorMessage, setErrorMessage] = useState<string | null>(
@@ -173,6 +175,8 @@ export default function LoginPage() {
                     className={inputClassName}
                   />
                 </div>
+
+                <Link href="/forgot-password" className="block text-right text-sm text-slate-700 underline">{passwordT("forgot")}</Link>
 
                 {errorMessage && (
                   <div
