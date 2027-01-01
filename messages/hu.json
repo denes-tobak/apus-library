@@ -256,5 +256,30 @@
     "saveFailed": "A feltöltött borítót nem sikerült a könyvhöz kapcsolni.",
     "removeFailed": "A borítót nem sikerült eltávolítani. Próbáld újra."
   }
-}
+},
+  "Maintenance": {
+    "title": "Könyvtár karbantartása",
+    "description": "Tekintsd át a gyűjteményt, és kezeld a javításra szoruló adatlapokat.",
+    "back": "Vissza a vezérlőpultra",
+    "duplicates": "Lehetséges duplikációk",
+    "refresh": "Frissítés",
+    "groups": "Duplikált könyvcsoportok",
+    "booksInGroups": "Érintett könyvpéldányok",
+    "empty": "Nem találtunk lehetséges duplikációkat.",
+    "warning": "Az azonos című és szerzőjű könyveket csoportosítjuk, a kiadási évtől függetlenül. Különböző kiadások vagy példányok szándékosan is szerepelhetnek. Törlés előtt ellenőrizd az adatlapokat.",
+    "copies": "{count} példány",
+    "unknownYear": "Ismeretlen év",
+    "open": "Adatlap (új lap)",
+    "pagination": "Duplikációk lapozása",
+    "previous": "Előző",
+    "next": "Következő",
+    "pageOf": "{page}. oldal / {totalPages}",
+    "scanFailed": "A duplikációkat nem sikerült betölteni. Frissítsd az oldalt.",
+    "summary": "{count} lehetséges duplikált könyvcsoport",
+    "summaryUnavailable": "Duplikációk ellenőrzése",
+    "sessionExpired": "A munkameneted lejárt. Jelentkezz be újra.",
+    "changedRecord": "Az adatlap időközben megváltozott vagy már nem található. Frissítsd az oldalt.",
+    "noLongerDuplicate": "Ez már az egyetlen példány ebben a csoportban. A könyv nem került törlésre. Frissítsd az oldalt.",
+    "deleteFailed": "A könyv törlése vagy ellenőrzése nem sikerült. Próbáld újra."
+  }
 }
