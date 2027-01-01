@@ -1,3 +1,5 @@
+import type { DuplicateBook } from "@/lib/books/duplicate-books";
+
 export type BookFormValues = {
   title: string;
   author: string;
@@ -15,4 +17,5 @@ export type BookFormErrors = Partial<
 export type BookFormState = {
   values: BookFormValues;
   errors: BookFormErrors;
+  duplicates?: DuplicateBook[];
 };

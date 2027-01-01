@@ -394,6 +394,39 @@ export function BookForm({
         )}
       </fieldset>
 
+      {Boolean(state.duplicates?.length) && (
+        <section
+          aria-live="polite"
+          className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950"
+        >
+          <div className="flex items-start gap-3">
+            <AlertCircle className="mt-0.5 size-5 shrink-0" />
+            <div>
+              <h3 className="font-semibold">{t("duplicates.title")}</h3>
+              <p className="mt-1 text-sm leading-6">{t("duplicates.description")}</p>
+            </div>
+          </div>
+          <ul className="max-h-64 space-y-2 overflow-y-auto">
+            {state.duplicates?.map((book) => (
+              <li key={book.id} className="rounded-xl border border-amber-200 bg-white px-3 py-2">
+                <Link
+                  href={`/books/${book.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-words font-medium underline underline-offset-2"
+                >
+                  {book.title}
+                </Link>
+                <p className="mt-1 break-words text-sm text-stone-600">
+                  {book.author} · {book.published_year ?? t("duplicates.unknownYear")}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm">{t("duplicates.hint")}</p>
+        </section>
+      )}
+
       <div className="flex flex-col-reverse gap-3 border-t border-stone-200 pt-6 sm:flex-row sm:justify-end">
         {cancelHref && (
           <Button
@@ -429,6 +462,18 @@ export function BookForm({
             </>
           )}
         </Button>
+        {Boolean(state.duplicates?.length) && (
+          <Button
+            type="submit"
+            name="confirmDuplicate"
+            value="yes"
+            disabled={isPending}
+            variant="outline"
+            className="border-amber-600 bg-amber-100 text-amber-950 hover:bg-amber-200"
+          >
+            {t("duplicates.saveAnyway")}
+          </Button>
+        )}
       </div>
     </form>
   );
