@@ -247,6 +247,7 @@
 }
 ,
   "Password": {
+    "rateLimited": "Too many password recovery requests. Please try again later.",
     "forgot": "Forgot your password?",
     "requestTitle": "Reset your password",
     "requestDescription": "Enter your email address to receive a recovery link.",
