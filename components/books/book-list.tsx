@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   useTransition,
 } from "react";
 import {
@@ -14,6 +15,8 @@ import {
   CalendarDays,
   Hash,
   LibraryBig,
+  LayoutGrid,
+  List,
   Loader2,
   SlidersHorizontal,
   Tags,
@@ -58,6 +61,43 @@ type BookListProps = {
 };
 
 type NavigationMode = "push" | "replace";
+type LibraryView = "grid" | "list";
+
+const VIEW_KEY = "apus-library:view";
+const VIEW_EVENT = "apus-library:view-change";
+let fallbackView: LibraryView = "grid";
+
+function subscribeView(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(VIEW_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(VIEW_EVENT, callback);
+  };
+}
+
+function getView(): LibraryView {
+  try {
+    const value = window.localStorage.getItem(VIEW_KEY);
+    return value === "list" ? "list" : value === "grid" ? "grid" : fallbackView;
+  } catch {
+    return fallbackView;
+  }
+}
+
+function getServerView(): LibraryView {
+  return "grid";
+}
+
+function changeView(view: LibraryView) {
+  fallbackView = view;
+  try {
+    window.localStorage.setItem(VIEW_KEY, view);
+  } catch {
+    // Keep the preference for this session when storage is unavailable.
+  }
+  window.dispatchEvent(new Event(VIEW_EVENT));
+}
 
 export function BookList({
   books,
@@ -79,6 +119,7 @@ export function BookList({
   const t = useTranslations("Books");
   const categoryT = useTranslations("Categories");
   const format = useFormatter();
+  const view = useSyncExternalStore(subscribeView, getView, getServerView);
 
   const [searchValue, setSearchValue] =
     useState(searchTerm);
@@ -463,6 +504,24 @@ export function BookList({
               })}
         </p>
 
+        <div role="group" aria-label={t("viewMode")} className="inline-flex w-fit gap-1 rounded-xl border border-stone-300 bg-white p-1">
+          {(["grid", "list"] as const).map((mode) => {
+            const Icon = mode === "grid" ? LayoutGrid : List;
+            return (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={view === mode}
+                onClick={() => changeView(mode)}
+                className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 ${view === mode ? "bg-[#17231f] text-amber-50" : "text-stone-600 hover:bg-amber-50"}`}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+                {t(mode === "grid" ? "gridView" : "listView")}
+              </button>
+            );
+          })}
+        </div>
+
         <div
           aria-live="polite"
           className="min-h-5"
@@ -496,7 +555,7 @@ export function BookList({
             </h2>
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className={view === "grid" ? "grid gap-5 md:grid-cols-2 xl:grid-cols-3" : "grid gap-2"}>
             {books.map((book) => {
               const bookCategories =
                 Array.isArray(book.categories)
@@ -524,6 +583,38 @@ export function BookList({
                   bookCategories.length - 3,
                   0,
                 );
+
+              if (view === "list") {
+                return (
+                  <Link
+                    key={book.id}
+                    href={`/books/${book.id}`}
+                    aria-label={t("viewDetails", { title: book.title })}
+                    className="group flex items-center gap-3 rounded-xl border border-amber-950/10 bg-white p-3 transition hover:border-amber-300 hover:bg-amber-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 sm:gap-4"
+                  >
+                    <BookCover title={book.title} author={book.author} coverPath={book.cover_path} variant="card" />
+                    <div className="min-w-0 flex-1">
+                      <h2 className="break-words font-serif text-lg font-semibold text-stone-950">{book.title}</h2>
+                      <p className="break-words text-sm text-stone-600">{book.author}</p>
+                      <p className="mt-1 text-xs text-stone-500">
+                        {t("year")}: {book.published_year ?? t("unknown")}
+                        {book.series_number !== null && book.series_number > 0 && (
+                          <> · {t("series")}: #{book.series_number}</>
+                        )}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        {visibleCategories.length ? visibleCategories.map((category) => (
+                          <span key={category} className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-950">{getCategoryLabel(category)}</span>
+                        )) : (
+                          <span className="text-xs text-stone-500">{t("uncategorized")}</span>
+                        )}
+                        {remainingCategories > 0 && <span className="text-xs text-stone-500">{t("moreCategories", { count: remainingCategories })}</span>}
+                      </div>
+                    </div>
+                    <ArrowUpRight className="size-5 shrink-0 text-stone-400 group-hover:text-amber-800" aria-hidden="true" />
+                  </Link>
+                );
+              }
 
               return (
                 <Link
