@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Copy, ExternalLink, ImageOff, Tags, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ClipboardList, Copy, ExternalLink, ImageOff, Tags, UsersRound, Wrench } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { AuthorVariantCard } from "@/components/books/author-variant-card";
 import { MaintenanceRefreshButton } from "@/components/books/maintenance-refresh-button";
 import { DeleteBookButton } from "@/components/books/delete-book-button";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
-import { MAINTENANCE_VIEWS, maintenanceHref, parseMaintenanceView } from "@/lib/books/maintenance";
+import { basicBookIssues, MAINTENANCE_VIEWS, maintenanceHref, parseMaintenanceView } from "@/lib/books/maintenance";
 import { getMaintenanceOverview } from "@/services/books/get-maintenance-overview";
 import { deleteDuplicateBook } from "./actions";
 
 const PAGE_SIZE = 20;
-const icons = { duplicates: Copy, covers: ImageOff, years: CalendarDays, categories: Tags };
-const editAnchors = { covers: "book-cover", years: "published_year", categories: "book-categories" };
+const icons = { duplicates: Copy, covers: ImageOff, years: CalendarDays, categories: Tags, details: ClipboardList, authors: UsersRound };
+const editAnchors = { covers: "book-cover", years: "published_year", categories: "book-categories", details: "title" };
 
 export default async function MaintenancePage({ searchParams }: { searchParams: Promise<{ page?: string | string[]; view?: string | string[] }> }) {
   const [supabase, t, format, locale, params] = await Promise.all([
@@ -26,19 +27,22 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
   });
   const view = parseMaintenanceView(params.view);
   const groups = overview?.duplicateGroups ?? [];
-  const records = view === "duplicates" ? [] : overview?.missing[view] ?? [];
+  const authorGroups = overview?.authorGroups ?? [];
+  const records = view === "duplicates" || view === "authors" ? [] : overview?.missing[view] ?? [];
   const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
   const compare = (a: { title: string; author: string; id: number }, b: { title: string; author: string; id: number }) =>
-    collator.compare(a.title, b.title) || collator.compare(a.author, b.author) || a.id - b.id;
+    collator.compare(a.title ?? "", b.title ?? "") || collator.compare(a.author ?? "", b.author ?? "") || a.id - b.id;
   groups.sort((a, b) => compare(a.books[0], b.books[0]));
   records.sort(compare);
-  const total = view === "duplicates" ? groups.length : records.length;
+  authorGroups.sort((a,b) => collator.compare(a.variants[0].name,b.variants[0].name));
+  const total = view === "duplicates" ? groups.length : view === "authors" ? authorGroups.length : records.length;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const requested = typeof params.page === "string" ? Number(params.page) : 1;
   const page = Math.min(totalPages, Number.isSafeInteger(requested) && requested > 0 ? requested : 1);
   const offset = (page - 1) * PAGE_SIZE;
   const visibleGroups = groups.slice(offset, offset + PAGE_SIZE);
   const visibleRecords = records.slice(offset, offset + PAGE_SIZE);
+  const visibleAuthors = authorGroups.slice(offset, offset + PAGE_SIZE);
   const totalBooks = groups.reduce((sum, group) => sum + group.books.length, 0);
   const ActiveIcon = icons[view];
 
@@ -52,10 +56,10 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
         <h1 className="font-serif text-3xl font-semibold sm:text-5xl">{t("title")}</h1>
         <p className="mt-3 max-w-2xl text-stone-300">{t("description")}</p>
       </header>
-      <nav aria-label={t("viewsLabel")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <nav aria-label={t("viewsLabel")} className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {MAINTENANCE_VIEWS.map((item) => {
           const Icon = icons[item];
-          const count = item === "duplicates" ? overview?.duplicateGroups.length : overview?.missing[item].length;
+          const count = item === "duplicates" ? overview?.duplicateGroups.length : item === "authors" ? overview?.authorGroups.length : overview?.missing[item].length;
           return <Link key={item} href={maintenanceHref(item)} prefetch={false} aria-current={view === item ? "page" : undefined}
             className={`rounded-2xl border-2 p-4 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:p-5 ${view === item ? "border-amber-600 bg-amber-100 shadow-sm text-amber-950" : "border-stone-200 bg-white hover:border-amber-300"}`}>
             <Icon className="mb-3 size-6 text-amber-800" />
@@ -72,7 +76,7 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
         {!overview ? (
           <p role="alert" className="rounded-xl border-2 border-red-300 bg-red-50 p-4 font-medium text-red-900">{t("overviewFailed")}</p>
         ) : total === 0 ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900"><CheckCircle2 className="size-6 shrink-0" />{view === "duplicates" ? t("empty") : t(`missingEmpty.${view}`)}</div>
+          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900"><CheckCircle2 className="size-6 shrink-0" />{view === "duplicates" ? t("empty") : view === "authors" ? t("authors.empty") : t(`missingEmpty.${view}`)}</div>
         ) : (
           <>
             {view === "duplicates" ? (
@@ -103,12 +107,19 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
                   </article>
                 ))}
               </>
+            ) : view === "authors" ? (
+              <>
+                <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t("authors.warning")}</p>
+                {visibleAuthors.map(group => <AuthorVariantCard key={JSON.stringify([group.key, group.variants])} group={group} page={page} />)}
+              </>
             ) : (
               <>
                 <p className="rounded-xl border border-stone-200 bg-white p-4 text-sm leading-6 text-stone-700">{t("editHint")}</p>
                 <ul className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
                   {visibleRecords.map((book) => <li key={book.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                    <div className="min-w-0"><p className="break-words font-semibold text-stone-950">{book.title}</p><p className="mt-1 break-words text-sm text-stone-600">{book.author} · {book.published_year && book.published_year > 0 && book.published_year <= 9999 ? book.published_year : t("unknownYear")}</p></div>
+                    <div className="min-w-0"><p className="break-words font-semibold text-stone-950">{book.title?.trim() || t("unknownTitle")}</p><p className="mt-1 break-words text-sm text-stone-600">{book.author?.trim() || t("unknownAuthor")} · {book.published_year && book.published_year > 0 && book.published_year <= 9999 ? book.published_year : t("unknownYear")}</p>
+                      {view === "details" && <div className="mt-2 flex flex-wrap gap-2">{basicBookIssues(book).map(issue => <span key={issue} className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-900">{t(`issues.${issue}`)}</span>)}</div>}
+                    </div>
                     <Button asChild variant="outline" className="h-11 w-fit rounded-xl border-amber-300 bg-amber-50 text-amber-950"><Link href={`/books/${book.id}/edit?source=maintenance#${editAnchors[view]}`} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />{t(`fix.${view}`)}</Link></Button>
                   </li>)}
                 </ul>

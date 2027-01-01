@@ -442,7 +442,7 @@ export default async function DashboardPage() {
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900"><Wrench className="size-5" /></div>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{maintenanceT("title")}</p>
-                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: maintenance.duplicateGroups.length, incomplete: maintenance.incompleteCount })}</p>
+                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: maintenance.duplicateGroups.length, incomplete: maintenance.incompleteCount, authors: maintenance.authorGroups.length })}</p>
                   </div>
                   <ChevronRight className="size-4 shrink-0 text-amber-800" />
                 </Link>

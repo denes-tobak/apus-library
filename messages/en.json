@@ -286,22 +286,50 @@
       "duplicates": "Duplicates",
       "covers": "Missing covers",
       "years": "Missing publication years",
-      "categories": "Uncategorized"
+      "categories": "Uncategorized",
+      "details": "Incomplete basic data",
+      "authors": "Author names"
     },
     "missingEmpty": {
       "covers": "Every book has a cover.",
       "years": "Every book has a valid publication year.",
-      "categories": "Every book has at least one category."
+      "categories": "Every book has at least one category.",
+      "details": "No missing titles, authors or invalid series numbers found."
     },
     "fix": {
       "covers": "Upload cover",
       "years": "Add publication year",
-      "categories": "Add category"
+      "categories": "Add category",
+      "details": "Correct basic data"
     },
     "overviewFailed": "Could not load maintenance data. Refresh the page to retry.",
     "editHint": "The editor opens in a new tab. After saving, return here and refresh the list.",
     "showingRange": "Showing {first}–{last} of {total} results",
     "paginationGeneral": "Maintenance result pagination",
-    "summaryAll": "{groups, plural, one {# duplicate group} other {# duplicate groups}} · {incomplete, plural, one {# incomplete book} other {# incomplete books}}"
+    "summaryAll": "{groups, plural, one {# duplicate group} other {# duplicate groups}} · {incomplete, plural, one {# incomplete book} other {# incomplete books}} · {authors, plural, one {# author group} other {# author groups}}",
+    "unknownTitle": "Missing title",
+    "unknownAuthor": "Missing author",
+    "issues": {
+      "title": "Missing title",
+      "author": "Missing author",
+      "series": "Invalid series number"
+    },
+    "authors": {
+      "empty": "No suggested author name groups found.",
+      "warning": "Suggestions are based on differences in case, accents, spacing and punctuation. They may refer to different people. Check the books before selecting the name to keep. Only the author field changes; no books are deleted.",
+      "variants": "{count, plural, one {# name variant} other {# name variants}}",
+      "bookCount": "{count, plural, one {# book} other {# books}}",
+      "sample": "Sample record",
+      "choose": "Author name to keep",
+      "placeholder": "Choose a name",
+      "affected": "{count, plural, one {# book will have its author changed} other {# books will have their author changed}} to “{name}”.",
+      "confirm": "I have checked that these are the same author and approve the change.",
+      "apply": "Standardize author names",
+      "saving": "Saving…",
+      "confirmRequired": "Select a name and confirm the change.",
+      "recheckFailed": "Could not recheck the group. Try again.",
+      "stale": "The group has changed. Refresh and review it again.",
+      "partial": "The operation could not be fully verified. Some records may already have changed; refresh and review the list before trying again."
+    }
   }
 }
