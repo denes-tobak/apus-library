@@ -247,6 +247,7 @@
 }
 ,
   "Password": {
+    "rateLimited": "Túl sok jelszó-visszaállítási kérés történt. Kérjük, próbáld újra később.",
     "forgot": "Elfelejtetted a jelszavad?",
     "requestTitle": "Jelszó visszaállítása",
     "requestDescription": "Add meg az e-mail-címed a visszaállító link elküldéséhez.",
