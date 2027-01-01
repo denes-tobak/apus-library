@@ -190,7 +190,10 @@
   "series": "Sorozat",
   "categories": "Kategóriák",
   "moreCategories": "+{count} további",
-  "viewBook": "Adatlap megnyitása"
+  "viewBook": "Adatlap megnyitása",
+    "viewMode": "Könyvtár nézete",
+    "gridView": "Kártyák",
+    "listView": "Lista"
 },
 "Pagination": {
   "ariaLabel": "Könyvlista lapozása",
