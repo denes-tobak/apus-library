@@ -332,5 +332,26 @@
       "stale": "The group has changed. Refresh and review it again.",
       "partial": "The operation could not be fully verified. Some records may already have changed; refresh and review the list before trying again."
     }
+  },
+  "Password": {
+    "rateLimited": "Too many password recovery requests. Please try again later.",
+    "forgot": "Forgot your password?",
+    "requestTitle": "Reset your password",
+    "requestDescription": "Enter your email address to receive a recovery link.",
+    "send": "Send recovery link",
+    "sent": "If an account exists for this email, a recovery link will be sent.",
+    "back": "Back to sign in",
+    "change": "Change password",
+    "newPassword": "New password",
+    "confirm": "Confirm new password",
+    "save": "Save password",
+    "mismatch": "The passwords do not match.",
+    "short": "Use at least 8 characters.",
+    "failed": "The request could not be completed. Please try again.",
+    "expired": "Your recovery link is invalid or expired. Request a new one.",
+    "saved": "Password changed. Sign in with your new password.",
+    "current": "Current password",
+    "invalidCurrent": "The current password is incorrect.",
+    "configuration": "Password recovery is not configured. Contact the administrator."
   }
 }

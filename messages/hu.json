@@ -332,5 +332,26 @@
       "stale": "A csoport időközben megváltozott. Frissítsd az oldalt, és ellenőrizd újra.",
       "partial": "A művelet nem fejeződött be ellenőrizhetően. Néhány könyv már módosulhatott; frissítsd és ellenőrizd a listát, mielőtt újra próbálkozol."
     }
+  },
+  "Password": {
+    "rateLimited": "Túl sok jelszó-visszaállítási kérés történt. Kérjük, próbáld újra később.",
+    "forgot": "Elfelejtetted a jelszavad?",
+    "requestTitle": "Jelszó visszaállítása",
+    "requestDescription": "Add meg az e-mail-címed a visszaállító link elküldéséhez.",
+    "send": "Visszaállító link küldése",
+    "sent": "Ha létezik fiók ezzel az e-mail-címmel, visszaállító linket küldünk.",
+    "back": "Vissza a bejelentkezéshez",
+    "change": "Jelszó módosítása",
+    "newPassword": "Új jelszó",
+    "confirm": "Új jelszó megerősítése",
+    "save": "Jelszó mentése",
+    "mismatch": "A jelszavak nem egyeznek.",
+    "short": "Legalább 8 karaktert használj.",
+    "failed": "A művelet nem sikerült. Próbáld újra.",
+    "expired": "A visszaállító link érvénytelen vagy lejárt. Kérj újat.",
+    "saved": "A jelszó megváltozott. Jelentkezz be az új jelszóval.",
+    "current": "Jelenlegi jelszó",
+    "invalidCurrent": "A jelenlegi jelszó helytelen.",
+    "configuration": "A jelszó-visszaállítás jelenleg nincs beállítva. Kérd a rendszergazda segítségét."
   }
 }
