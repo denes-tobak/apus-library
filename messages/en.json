@@ -156,6 +156,8 @@
   "submit": "Add book"
 },
 "Books": {
+    "exportAll": "Export entire library",
+    "exportFiltered": "Export filtered results",
   "eyebrow": "The complete collection",
   "title": "Library",
   "description": "Search, filter and explore the complete personal book collection.",
