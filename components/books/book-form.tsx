@@ -35,6 +35,7 @@ type BookFormProps = {
   submitLabel: string;
   initialValues?: BookFormValues;
   cancelHref?: string;
+  autoFocusTitle?: boolean;
 };
 
 const emptyValues: BookFormValues = {
@@ -53,6 +54,7 @@ export function BookForm({
   submitLabel,
   initialValues = emptyValues,
   cancelHref,
+  autoFocusTitle = true,
 }: BookFormProps) {
   const locale = useLocale();
   const t = useTranslations("BookForm");
@@ -176,7 +178,7 @@ export function BookForm({
               type="text"
               defaultValue={state.values.title}
               required
-              autoFocus
+              autoFocus={autoFocusTitle}
               disabled={isPending}
               placeholder={t("titlePlaceholder")}
               aria-invalid={Boolean(
@@ -298,11 +300,7 @@ export function BookForm({
                   ? "published-year-error"
                   : undefined
               }
-              className={getInputClassName(
-                Boolean(
-                  state.errors.published_year,
-                ),
-              )}
+              className={`${getInputClassName(Boolean(state.errors.published_year))} scroll-mt-32`}
             />
 
             {state.errors.published_year && (
@@ -369,7 +367,7 @@ export function BookForm({
 
       <div className="h-px bg-stone-200" />
 
-      <fieldset className="space-y-5">
+      <fieldset id="book-categories" className="scroll-mt-32 space-y-5">
         <legend className="sr-only">
           {t("categories")}
         </legend>

@@ -276,10 +276,32 @@
     "pageOf": "{page}. oldal / {totalPages}",
     "scanFailed": "A duplikációkat nem sikerült betölteni. Frissítsd az oldalt.",
     "summary": "{count} lehetséges duplikált könyvcsoport",
-    "summaryUnavailable": "Duplikációk ellenőrzése",
+    "summaryUnavailable": "Karbantartási adatok ellenőrzése",
     "sessionExpired": "A munkameneted lejárt. Jelentkezz be újra.",
     "changedRecord": "Az adatlap időközben megváltozott vagy már nem található. Frissítsd az oldalt.",
     "noLongerDuplicate": "Ez már az egyetlen példány ebben a csoportban. A könyv nem került törlésre. Frissítsd az oldalt.",
-    "deleteFailed": "A könyv törlése vagy ellenőrzése nem sikerült. Próbáld újra."
+    "deleteFailed": "A könyv törlése vagy ellenőrzése nem sikerült. Próbáld újra.",
+    "viewsLabel": "Karbantartási nézetek",
+    "views": {
+      "duplicates": "Duplikációk",
+      "covers": "Hiányzó borítók",
+      "years": "Hiányzó kiadási évek",
+      "categories": "Kategória nélkül"
+    },
+    "missingEmpty": {
+      "covers": "Minden könyvhöz tartozik borító.",
+      "years": "Minden könyvhöz van érvényes kiadási év.",
+      "categories": "Minden könyvnek van legalább egy kategóriája."
+    },
+    "fix": {
+      "covers": "Borító feltöltése",
+      "years": "Kiadási év megadása",
+      "categories": "Kategória megadása"
+    },
+    "overviewFailed": "A karbantartási adatokat nem sikerült betölteni. Frissítsd az oldalt.",
+    "editHint": "A szerkesztés új lapon nyílik meg. Mentés után térj vissza ide, és frissítsd a listát.",
+    "showingRange": "{first}–{last} / {total} találat",
+    "paginationGeneral": "Karbantartási találatok lapozása",
+    "summaryAll": "{groups} duplikált csoport · {incomplete} hiányos könyv"
   }
 }
