@@ -286,22 +286,50 @@
       "duplicates": "Duplikációk",
       "covers": "Hiányzó borítók",
       "years": "Hiányzó kiadási évek",
-      "categories": "Kategória nélkül"
+      "categories": "Kategória nélkül",
+      "details": "Hiányos alapadatok",
+      "authors": "Szerzőnevek"
     },
     "missingEmpty": {
       "covers": "Minden könyvhöz tartozik borító.",
       "years": "Minden könyvhöz van érvényes kiadási év.",
-      "categories": "Minden könyvnek van legalább egy kategóriája."
+      "categories": "Minden könyvnek van legalább egy kategóriája.",
+      "details": "Nem találtunk hiányzó címet, szerzőt vagy érvénytelen sorozatszámot."
     },
     "fix": {
       "covers": "Borító feltöltése",
       "years": "Kiadási év megadása",
-      "categories": "Kategória megadása"
+      "categories": "Kategória megadása",
+      "details": "Alapadatok javítása"
     },
     "overviewFailed": "A karbantartási adatokat nem sikerült betölteni. Frissítsd az oldalt.",
     "editHint": "A szerkesztés új lapon nyílik meg. Mentés után térj vissza ide, és frissítsd a listát.",
     "showingRange": "{first}–{last} / {total} találat",
     "paginationGeneral": "Karbantartási találatok lapozása",
-    "summaryAll": "{groups} duplikált csoport · {incomplete} hiányos könyv"
+    "summaryAll": "{groups} duplikált csoport · {incomplete} hiányos könyv · {authors} szerzőnévcsoport",
+    "unknownTitle": "Hiányzó cím",
+    "unknownAuthor": "Hiányzó szerző",
+    "issues": {
+      "title": "Hiányzó cím",
+      "author": "Hiányzó szerző",
+      "series": "Érvénytelen sorozatszám"
+    },
+    "authors": {
+      "empty": "Nem találtunk egységesítésre javasolt szerzőneveket.",
+      "warning": "Az eltérő kis- és nagybetűk, ékezetek, szóközök és írásjelek alapján javaslunk névcsoportokat. Ezek nem feltétlenül ugyanaz a személy. Ellenőrizd a könyveket, mielőtt kiválasztod a megtartandó nevet. Csak a szerző mező változik, könyvet nem törlünk.",
+      "variants": "{count} névváltozat",
+      "bookCount": "{count} könyv",
+      "sample": "Példa adatlap",
+      "choose": "Megtartandó szerzőnév",
+      "placeholder": "Válassz egy nevet",
+      "affected": "{count} könyv szerzőneve erre változik: „{name}”.",
+      "confirm": "Ellenőriztem, hogy ugyanarról a szerzőről van szó, és jóváhagyom a módosítást.",
+      "apply": "Szerzőnevek egységesítése",
+      "saving": "Mentés…",
+      "confirmRequired": "Válassz egy nevet, és erősítsd meg a módosítást.",
+      "recheckFailed": "Nem sikerült újra ellenőrizni a csoportot. Próbáld újra.",
+      "stale": "A csoport időközben megváltozott. Frissítsd az oldalt, és ellenőrizd újra.",
+      "partial": "A művelet nem fejeződött be ellenőrizhetően. Néhány könyv már módosulhatott; frissítsd és ellenőrizd a listát, mielőtt újra próbálkozol."
+    }
   }
 }

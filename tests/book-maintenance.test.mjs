@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyMissingBooks, parseMaintenanceView, maintenanceHref } from "../lib/books/maintenance.ts";
+import { basicBookIssues, classifyMissingBooks, parseMaintenanceView, maintenanceHref } from "../lib/books/maintenance.ts";
 import { readBookBatches } from "../services/books/read-book-batches.ts";
-const complete = { id: 1, title: "Book", author: "Author", cover_path: "1/cover.jpg", published_year: 2000, categories: ["History"] };
+const complete = { id: 1, title: "Book", author: "Author", cover_path: "1/cover.jpg", published_year: 2000, categories: ["History"], series_number: null };
 
 test("complete books are absent from every missing-data view", () => {
-  assert.deepEqual(classifyMissingBooks([complete]), { missing: { covers: [], years: [], categories: [] }, incompleteCount: 0 });
+  assert.deepEqual(classifyMissingBooks([complete]), { missing: { covers: [], years: [], categories: [], details: [] }, incompleteCount: 0 });
 });
 test("missing covers, years and categories are independently classified; total is distinct", () => {
   const books = [{ ...complete, id: 2, cover_path: null }, { ...complete, id: 3, published_year: null, categories: [] }, { ...complete, id: 4, cover_path: "  ", published_year: 0, categories: [" "] }, complete];
@@ -51,4 +51,14 @@ test("keyset reader rejects an incomplete scan if a later request fails", async 
   let requests = 0;
   const fake = { from() { return { select() { return this; }, order() { return this; }, limit() { return this; }, gt() { return this; }, then(resolve) { requests++; resolve(requests === 1 ? {data:[{id:1}],error:null} : {data:null,error:{message:"network failed"}}); } }; } };
   await assert.rejects(async () => { for await (const batch of readBookBatches(fake,"id")) assert.ok(batch.length); }, /network failed/);
+});
+
+
+test("basic data identifies missing title or author and invalid, but not absent, series number", () => {
+  assert.deepEqual(basicBookIssues(complete), []);
+  const invalid = {...complete, id:2, title:" ", author:"", series_number:0};
+  assert.deepEqual(basicBookIssues(invalid), ["title","author","series"]);
+  assert.deepEqual(classifyMissingBooks([complete, invalid]).missing.details.map(b=>b.id), [2]);
+  assert.equal(classifyMissingBooks([invalid]).incompleteCount,1);
+  assert.deepEqual(basicBookIssues({...complete, series_number: 1}), []);
 });

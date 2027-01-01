@@ -7,8 +7,8 @@ export type DuplicateBook = Pick<
   "id" | "title" | "author" | "published_year"
 >;
 
-export function normalizeBookText(value: string) {
-  return value
+export function normalizeBookText(value: string | null | undefined) {
+  return (value ?? "")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()

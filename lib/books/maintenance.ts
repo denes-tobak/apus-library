@@ -1,19 +1,31 @@
 import type { Book } from "@/types/book";
 
-export const MAINTENANCE_VIEWS = ["duplicates", "covers", "years", "categories"] as const;
+export const MAINTENANCE_VIEWS = ["duplicates", "covers", "years", "categories", "details", "authors"] as const;
 export type MaintenanceView = (typeof MAINTENANCE_VIEWS)[number];
-export type MissingView = Exclude<MaintenanceView, "duplicates">;
-export type MaintenanceBook = Pick<Book, "id" | "title" | "author" | "published_year" | "cover_path" | "categories">;
+export type MissingView = Exclude<MaintenanceView, "duplicates" | "authors">;
+export type MaintenanceBook = Pick<Book, "id" | "title" | "author" | "published_year" | "cover_path" | "categories" | "series_number">;
 
 export function parseMaintenanceView(value: unknown): MaintenanceView {
   return typeof value === "string" && MAINTENANCE_VIEWS.includes(value as MaintenanceView)
     ? value as MaintenanceView : "duplicates";
 }
 
+export function basicBookIssues(book: MaintenanceBook) {
+  const issues: ("title" | "author" | "series")[] = [];
+  if (!book.title?.trim()) issues.push("title");
+  if (!book.author?.trim()) issues.push("author");
+  if (book.series_number != null && (!Number.isInteger(book.series_number) || book.series_number < 1)) issues.push("series");
+  return issues;
+}
+
 export function classifyMissingBooks(books: Iterable<MaintenanceBook>) {
-  const missing: Record<MissingView, MaintenanceBook[]> = { covers: [], years: [], categories: [] };
+  const missing: Record<MissingView, MaintenanceBook[]> = { covers: [], years: [], categories: [], details: [] };
   const incompleteIds = new Set<number>();
   for (const book of books) {
+    if (basicBookIssues(book).length) {
+      missing.details.push(book);
+      incompleteIds.add(book.id);
+    }
     if (!book.cover_path?.trim()) {
       missing.covers.push(book);
       incompleteIds.add(book.id);

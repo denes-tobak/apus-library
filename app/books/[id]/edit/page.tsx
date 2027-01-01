@@ -156,8 +156,8 @@ export default async function EditBookPage({
               <div className="flex h-full flex-col items-center justify-center px-6 text-center text-stone-900">
                <div className="mx-auto w-full max-w-[210px] lg:mx-0">
   <BookCover
-    title={book.title}
-    author={book.author}
+    title={book.title ?? ""}
+    author={book.author ?? ""}
     coverPath={book.cover_path}
     variant="details"
   />
@@ -250,7 +250,7 @@ export default async function EditBookPage({
         <div className="space-y-6">
           <div id="book-cover" className="scroll-mt-32">
             <BookCoverForm
-              bookTitle={book.title}
+              bookTitle={book.title ?? ""}
               coverUrl={coverUrl}
               uploadAction={uploadBookCoverWithId}
               removeAction={removeBookCoverWithId}
@@ -283,8 +283,8 @@ export default async function EditBookPage({
                 submitLabel={t("saveChanges")}
                 cancelHref={`/books/${book.id}`}
                 initialValues={{
-                  title: book.title,
-                  author: book.author,
+                  title: book.title ?? "",
+                  author: book.author ?? "",
                   published_year:
                     book.published_year?.toString() ??
                     "",
