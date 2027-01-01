@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
+import { savePassword } from "@/app/reset-password/actions";
 
-export function PasswordForm({ recovery, expired = false }: { recovery: boolean; expired?: boolean }) {
+export function PasswordForm({ recovery, expired = false, configurationMissing = false }: { recovery: boolean; expired?: boolean; configurationMissing?: boolean }) {
   const t = useTranslations("Password");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -18,27 +18,16 @@ export function PasswordForm({ recovery, expired = false }: { recovery: boolean;
     setBusy(true);
     setMessage("");
     try {
-      const supabase = createClient();
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
-      if (userError || !user) { setMessage(t("expired")); return; }
-      if (!recovery) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: user.email ?? "", password: String(form.get("current") ?? ""),
-        });
-        if (error) { setMessage(t("invalidCurrent")); return; }
-      }
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) { setMessage(t("failed")); return; }
-      setSaved(true);
-      setMessage(t("saved"));
-      await supabase.auth.signOut();
+      const result = await savePassword(recovery ? "recovery" : "change", form);
+      setMessage(t(result));
+      if (result === "saved") setSaved(true);
     } catch { setMessage(t("failed")); }
     finally { setBusy(false); }
   }
   return <main className="min-h-screen bg-[#f3efe7] px-4 py-20">
     <section className="mx-auto max-w-md space-y-5 rounded-3xl bg-white p-8 shadow-xl">
       <h1 className="font-serif text-3xl font-semibold">{t(recovery ? "requestTitle" : "change")}</h1>
-      {expired ? <p role="alert">{t("expired")}</p> : !saved && <form onSubmit={submit} className="space-y-4">
+      {expired ? <p role="alert">{t(configurationMissing ? "configuration" : "expired")}</p> : !saved && <form onSubmit={submit} className="space-y-4">
         {!recovery && <div><label htmlFor="current">{t("current")}</label><input id="current" name="current" type="password" autoComplete="current-password" required className="w-full rounded-xl border p-3" /></div>}
         <div><label htmlFor="password">{t("newPassword")}</label><input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className="w-full rounded-xl border p-3" /></div>
         <div><label htmlFor="confirm">{t("confirm")}</label><input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={8} required className="w-full rounded-xl border p-3" /></div>

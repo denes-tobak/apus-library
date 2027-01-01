@@ -24,14 +24,15 @@
   "Navigation": {
    "dashboard": "Vezérlőpult",
   "books": "Könyvek",
-  "logout": "Kijelentkezés"
+  "logout": "Kijelentkezés",
+  "personalCollection": "Személyes gyűjtemény"
 },
 "Dashboard": {
   "welcomeBack": "Üdv újra!",
   "totalBooks": "Összes könyv",
   "totalBooksDescription": "A könyvtárban jelenleg tárolt könyvek.",
-  "uniqueAuthors": "Különböző szerzők",
-  "uniqueAuthorsDescription": "A gyűjteményben szereplő különböző szerzők száma.",
+  "uniqueAuthors": "Szerzők",
+  "uniqueAuthorsDescription": "A gyűjteményben szereplő szerzők.",
   "categories": "Kategóriák",
   "categoriesDescription": "A jelenleg használt kategóriák.",
   "uncategorized": "Kategória nélkül",
@@ -43,8 +44,8 @@
   "browseLibrary": "Könyvtár böngészése",
   "addBook": "Könyv hozzáadása",
   "eyebrow": "Személyes könyvtár",
-    "heroTitle": "A történetek otthona.",
-    "heroDescription": "{books} könyv és {authors} szerző egyetlen rendezett, könnyen böngészhető gyűjteményben.",
+    "heroTitle": "A történetek otthona",
+    "heroDescription": "{books} könyv, {authors} szerző egyetlen rendezett, könnyen böngészhető gyűjteményben.",
     "collectionProgress": "Kategorizálási állapot",
     "collectionProgressDescription": "{categorized} könyv van kategorizálva az összesen {total} könyvből.",
     "quickActions": "Gyorsműveletek",
@@ -135,7 +136,17 @@
   "categoriesDescription": "Jelöld ki az összes kategóriát, amely illik a könyvhöz.",
   "cancel": "Mégse",
   "saving": "Mentés...",
+  "duplicates": {
+    "title": "Lehetséges duplikáció",
+    "description": "Ilyen címmel és szerzővel már található könyv a könyvtárban. A különböző kiadások természetesen külön is rögzíthetők.",
+    "unknownYear": "Ismeretlen év",
+    "hint": "A könyv még nincs mentve. Javíthatod a mezőket, majd újra megpróbálhatod a mentést. Az adatlapok új lapon nyílnak meg.",
+    "confirm": "Ellenőriztem a találatokat, külön példányként szeretném menteni.",
+    "saveAnyway": "Mentés mégis"
+  },
   "errors": {
+    "duplicateCheckFailed": "Nem sikerült ellenőrizni a duplikációkat. A könyv nem került mentésre. Próbáld újra.",
+    "addFailed": "A könyvet nem sikerült hozzáadni. Próbáld újra.",
     "bookNotIdentified": "A könyvet nem sikerült azonosítani.",
     "sessionExpired": "A munkameneted lejárt. Jelentkezz be újra.",
     "updateFailed": "A könyvet nem sikerült frissíteni. Próbáld újra.",
@@ -156,6 +167,8 @@
   "submit": "Könyv hozzáadása"
 },
 "Books": {
+    "exportAll": "Teljes könyvtár exportálása",
+    "exportFiltered": "Szűrt találatok exportálása",
   "eyebrow": "A teljes gyűjtemény",
   "title": "Könyvtár",
   "description": "Keress, szűrj és böngéssz a teljes személyes könyvgyűjteményben.",
@@ -244,8 +257,82 @@
     "saveFailed": "A feltöltött borítót nem sikerült a könyvhöz kapcsolni.",
     "removeFailed": "A borítót nem sikerült eltávolítani. Próbáld újra."
   }
-}
-,
+},
+  "Maintenance": {
+    "title": "Könyvtár karbantartása",
+    "description": "Tekintsd át a gyűjteményt, és kezeld a javításra szoruló adatlapokat.",
+    "back": "Vissza a vezérlőpultra",
+    "duplicates": "Lehetséges duplikációk",
+    "refresh": "Frissítés",
+    "groups": "Duplikált könyvcsoportok",
+    "booksInGroups": "Érintett könyvpéldányok",
+    "empty": "Nem találtunk lehetséges duplikációkat.",
+    "warning": "Az azonos című és szerzőjű könyveket csoportosítjuk, a kiadási évtől függetlenül. Különböző kiadások vagy példányok szándékosan is szerepelhetnek. Törlés előtt ellenőrizd az adatlapokat.",
+    "copies": "{count} példány",
+    "unknownYear": "Ismeretlen év",
+    "open": "Adatlap (új lap)",
+    "pagination": "Duplikációk lapozása",
+    "previous": "Előző",
+    "next": "Következő",
+    "pageOf": "{page}. oldal / {totalPages}",
+    "scanFailed": "A duplikációkat nem sikerült betölteni. Frissítsd az oldalt.",
+    "summary": "{count} lehetséges duplikált könyvcsoport",
+    "summaryUnavailable": "Karbantartási adatok ellenőrzése",
+    "sessionExpired": "A munkameneted lejárt. Jelentkezz be újra.",
+    "changedRecord": "Az adatlap időközben megváltozott vagy már nem található. Frissítsd az oldalt.",
+    "noLongerDuplicate": "Ez már az egyetlen példány ebben a csoportban. A könyv nem került törlésre. Frissítsd az oldalt.",
+    "deleteFailed": "A könyv törlése vagy ellenőrzése nem sikerült. Próbáld újra.",
+    "viewsLabel": "Karbantartási nézetek",
+    "views": {
+      "duplicates": "Duplikációk",
+      "covers": "Hiányzó borítók",
+      "years": "Hiányzó kiadási évek",
+      "categories": "Kategória nélkül",
+      "details": "Hiányos alapadatok",
+      "authors": "Szerzőnevek"
+    },
+    "missingEmpty": {
+      "covers": "Minden könyvhöz tartozik borító.",
+      "years": "Minden könyvhöz van érvényes kiadási év.",
+      "categories": "Minden könyvnek van legalább egy kategóriája.",
+      "details": "Nem találtunk hiányzó címet, szerzőt vagy érvénytelen sorozatszámot."
+    },
+    "fix": {
+      "covers": "Borító feltöltése",
+      "years": "Kiadási év megadása",
+      "categories": "Kategória megadása",
+      "details": "Alapadatok javítása"
+    },
+    "overviewFailed": "A karbantartási adatokat nem sikerült betölteni. Frissítsd az oldalt.",
+    "editHint": "A szerkesztés új lapon nyílik meg. Mentés után térj vissza ide, és frissítsd a listát.",
+    "showingRange": "{first}–{last} / {total} találat",
+    "paginationGeneral": "Karbantartási találatok lapozása",
+    "summaryAll": "{groups} duplikált csoport · {incomplete} hiányos könyv · {authors} szerzőnévcsoport",
+    "unknownTitle": "Hiányzó cím",
+    "unknownAuthor": "Hiányzó szerző",
+    "issues": {
+      "title": "Hiányzó cím",
+      "author": "Hiányzó szerző",
+      "series": "Érvénytelen sorozatszám"
+    },
+    "authors": {
+      "empty": "Nem találtunk egységesítésre javasolt szerzőneveket.",
+      "warning": "Az eltérő kis- és nagybetűk, ékezetek, szóközök és írásjelek alapján javaslunk névcsoportokat. Ezek nem feltétlenül ugyanaz a személy. Ellenőrizd a könyveket, mielőtt kiválasztod a megtartandó nevet. Csak a szerző mező változik, könyvet nem törlünk.",
+      "variants": "{count} névváltozat",
+      "bookCount": "{count} könyv",
+      "sample": "Példa adatlap",
+      "choose": "Megtartandó szerzőnév",
+      "placeholder": "Válassz egy nevet",
+      "affected": "{count} könyv szerzőneve erre változik: „{name}”.",
+      "confirm": "Ellenőriztem, hogy ugyanarról a szerzőről van szó, és jóváhagyom a módosítást.",
+      "apply": "Szerzőnevek egységesítése",
+      "saving": "Mentés…",
+      "confirmRequired": "Válassz egy nevet, és erősítsd meg a módosítást.",
+      "recheckFailed": "Nem sikerült újra ellenőrizni a csoportot. Próbáld újra.",
+      "stale": "A csoport időközben megváltozott. Frissítsd az oldalt, és ellenőrizd újra.",
+      "partial": "A művelet nem fejeződött be ellenőrizhetően. Néhány könyv már módosulhatott; frissítsd és ellenőrizd a listát, mielőtt újra próbálkozol."
+    }
+  },
   "Password": {
     "rateLimited": "Túl sok jelszó-visszaállítási kérés történt. Kérjük, próbáld újra később.",
     "forgot": "Elfelejtetted a jelszavad?",
@@ -264,6 +351,7 @@
     "expired": "A visszaállító link érvénytelen vagy lejárt. Kérj újat.",
     "saved": "A jelszó megváltozott. Jelentkezz be az új jelszóval.",
     "current": "Jelenlegi jelszó",
-    "invalidCurrent": "A jelenlegi jelszó helytelen."
+    "invalidCurrent": "A jelenlegi jelszó helytelen.",
+    "configuration": "A jelszó-visszaállítás jelenleg nincs beállítva. Kérd a rendszergazda segítségét."
   }
 }

@@ -24,14 +24,15 @@
   "Navigation": {
   "dashboard": "Dashboard",
   "books": "Books",
-  "logout": "Logout"
+  "logout": "Logout",
+  "personalCollection": "Personal collection"
 },
 "Dashboard": {
   "welcomeBack": "Welcome back",
   "totalBooks": "Total books",
   "totalBooksDescription": "Books currently stored in the library.",
-  "uniqueAuthors": "Unique authors",
-  "uniqueAuthorsDescription": "Different authors represented in the collection.",
+  "uniqueAuthors": "Authors",
+  "uniqueAuthorsDescription": "Authors represented in the collection.",
   "categories": "Categories",
   "categoriesDescription": "Categories currently in use.",
   "uncategorized": "Uncategorized",
@@ -43,7 +44,7 @@
   "browseLibrary": "Browse library",
   "addBook": "Add book",
   "eyebrow": "Personal library",
-"heroTitle": "A home for every story.",
+"heroTitle": "A home for every story",
 "heroDescription": "{books} books and {authors} authors, organized into one beautiful and searchable collection.",
 "collectionProgress": "Categorization progress",
 "collectionProgressDescription": "{categorized} of {total} books currently have a category.",
@@ -135,7 +136,17 @@
   "categoriesDescription": "Select every category that applies to this book.",
   "cancel": "Cancel",
   "saving": "Saving...",
+  "duplicates": {
+    "title": "Possible duplicate",
+    "description": "A book with this title and author already exists in the library. Different editions can still be recorded separately.",
+    "unknownYear": "Unknown year",
+    "hint": "The book has not been saved. Edit the fields to check again. Existing records open in a new tab.",
+    "confirm": "I have reviewed the matches and want to save a separate copy.",
+    "saveAnyway": "Save anyway"
+  },
   "errors": {
+    "duplicateCheckFailed": "Could not check for duplicates. The book was not saved. Please try again.",
+    "addFailed": "The book could not be added. Please try again.",
     "bookNotIdentified": "This book could not be identified.",
     "sessionExpired": "Your session has expired. Please log in again.",
     "updateFailed": "The book could not be updated. Please try again.",
@@ -156,6 +167,8 @@
   "submit": "Add book"
 },
 "Books": {
+    "exportAll": "Export entire library",
+    "exportFiltered": "Export filtered results",
   "eyebrow": "The complete collection",
   "title": "Library",
   "description": "Search, filter and explore the complete personal book collection.",
@@ -244,8 +257,82 @@
     "saveFailed": "The uploaded cover could not be connected to the book.",
     "removeFailed": "The cover could not be removed. Please try again."
   }
-}
-,
+},
+  "Maintenance": {
+    "title": "Library maintenance",
+    "description": "Review your collection and manage records that need attention.",
+    "back": "Back to dashboard",
+    "duplicates": "Possible duplicates",
+    "refresh": "Refresh",
+    "groups": "Duplicate book groups",
+    "booksInGroups": "Book records in groups",
+    "empty": "No possible duplicates found.",
+    "warning": "Books with matching titles and authors are grouped regardless of publication year. Different editions or copies may be intentional. Review the records before deleting.",
+    "copies": "{count, plural, one {# copy} other {# copies}}",
+    "unknownYear": "Unknown year",
+    "open": "Record (new tab)",
+    "pagination": "Duplicate group pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {totalPages}",
+    "scanFailed": "Could not load duplicates. Refresh the page to retry.",
+    "summary": "{count, plural, one {# possible duplicate group} other {# possible duplicate groups}}",
+    "summaryUnavailable": "Check maintenance data",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "changedRecord": "The record has changed or no longer exists. Refresh the page.",
+    "noLongerDuplicate": "This is now the only copy in its group. The book was not deleted. Refresh the page.",
+    "deleteFailed": "Could not check or delete the book. Please try again.",
+    "viewsLabel": "Maintenance views",
+    "views": {
+      "duplicates": "Duplicates",
+      "covers": "Missing covers",
+      "years": "Missing publication years",
+      "categories": "Uncategorized",
+      "details": "Incomplete basic data",
+      "authors": "Author names"
+    },
+    "missingEmpty": {
+      "covers": "Every book has a cover.",
+      "years": "Every book has a valid publication year.",
+      "categories": "Every book has at least one category.",
+      "details": "No missing titles, authors or invalid series numbers found."
+    },
+    "fix": {
+      "covers": "Upload cover",
+      "years": "Add publication year",
+      "categories": "Add category",
+      "details": "Correct basic data"
+    },
+    "overviewFailed": "Could not load maintenance data. Refresh the page to retry.",
+    "editHint": "The editor opens in a new tab. After saving, return here and refresh the list.",
+    "showingRange": "Showing {first}–{last} of {total} results",
+    "paginationGeneral": "Maintenance result pagination",
+    "summaryAll": "{groups, plural, one {# duplicate group} other {# duplicate groups}} · {incomplete, plural, one {# incomplete book} other {# incomplete books}} · {authors, plural, one {# author group} other {# author groups}}",
+    "unknownTitle": "Missing title",
+    "unknownAuthor": "Missing author",
+    "issues": {
+      "title": "Missing title",
+      "author": "Missing author",
+      "series": "Invalid series number"
+    },
+    "authors": {
+      "empty": "No suggested author name groups found.",
+      "warning": "Suggestions are based on differences in case, accents, spacing and punctuation. They may refer to different people. Check the books before selecting the name to keep. Only the author field changes; no books are deleted.",
+      "variants": "{count, plural, one {# name variant} other {# name variants}}",
+      "bookCount": "{count, plural, one {# book} other {# books}}",
+      "sample": "Sample record",
+      "choose": "Author name to keep",
+      "placeholder": "Choose a name",
+      "affected": "{count, plural, one {# book will have its author changed} other {# books will have their author changed}} to “{name}”.",
+      "confirm": "I have checked that these are the same author and approve the change.",
+      "apply": "Standardize author names",
+      "saving": "Saving…",
+      "confirmRequired": "Select a name and confirm the change.",
+      "recheckFailed": "Could not recheck the group. Try again.",
+      "stale": "The group has changed. Refresh and review it again.",
+      "partial": "The operation could not be fully verified. Some records may already have changed; refresh and review the list before trying again."
+    }
+  },
   "Password": {
     "rateLimited": "Too many password recovery requests. Please try again later.",
     "forgot": "Forgot your password?",
@@ -264,6 +351,7 @@
     "expired": "Your recovery link is invalid or expired. Request a new one.",
     "saved": "Password changed. Sign in with your new password.",
     "current": "Current password",
-    "invalidCurrent": "The current password is incorrect."
+    "invalidCurrent": "The current password is incorrect.",
+    "configuration": "Password recovery is not configured. Contact the administrator."
   }
 }

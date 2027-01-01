@@ -12,9 +12,11 @@ import {
   Tags,
   UserRound,
   UsersRound,
+  Wrench,
 } from "lucide-react";
 import {
   getFormatter,
+  getLocale,
   getTranslations,
 } from "next-intl/server";
 
@@ -28,6 +30,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
+import { getMaintenanceOverview } from "@/services/books/get-maintenance-overview";
 
 type LibraryStatistics = {
   total_books: number;
@@ -44,15 +47,27 @@ const emptyStatistics: LibraryStatistics = {
 };
 
 export default async function DashboardPage() {
-  const [supabase, t, format] = await Promise.all([
+  const [supabase, t, format, locale] = await Promise.all([
     createClient(),
     getTranslations("Dashboard"),
     getFormatter(),
+    getLocale(),
   ]);
+
+  // Hungarian dashboard counts use the collection's preferred dot grouping.
+  const countFormatter = new Intl.NumberFormat(locale === "hu" ? "de-DE" : locale);
+  const formatCount = (value: number) => countFormatter.format(value);
+  const formatMaintenanceCount = (value: number) => locale === "hu" ? formatCount(value) : value;
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  const maintenanceT = await getTranslations("Maintenance");
+  const maintenanceQuery = user ? getMaintenanceOverview(supabase).catch((error) => {
+    console.error("Unable to load maintenance summary:", error);
+    return null;
+  }) : Promise.resolve(null);
 
   const statisticsQuery = supabase
     .rpc("get_library_statistics")
@@ -67,9 +82,11 @@ export default async function DashboardPage() {
   const [
     { data: statistics, error: statisticsError },
     { data: recentBooks, error: recentBooksError },
+    maintenance,
   ] = await Promise.all([
     statisticsQuery,
     recentBooksQuery,
+    maintenanceQuery,
   ]);
 
   if (statisticsError) {
@@ -177,8 +194,8 @@ export default async function DashboardPage() {
 
             <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
               {t("heroDescription", {
-                books: stats.total_books,
-                authors: stats.unique_authors,
+                books: formatCount(stats.total_books),
+                authors: formatCount(stats.unique_authors),
               })}
             </p>
           </div>
@@ -228,7 +245,7 @@ export default async function DashboardPage() {
                       </CardDescription>
 
                       <CardTitle className="mt-2 font-serif text-4xl font-semibold tracking-tight text-stone-950">
-                        {format.number(statistic.value)}
+                        {formatCount(statistic.value)}
                       </CardTitle>
                     </div>
 
@@ -368,8 +385,8 @@ export default async function DashboardPage() {
 
                 <p className="mt-4 text-sm leading-6 text-stone-300">
                   {t("collectionProgressDescription", {
-                    categorized: categorizedBooks,
-                    total: stats.total_books,
+                    categorized: formatCount(categorizedBooks),
+                    total: formatCount(stats.total_books),
                   })}
                 </p>
               </CardContent>
@@ -427,6 +444,14 @@ export default async function DashboardPage() {
                   </div>
 
                   <ChevronRight className="size-4 text-stone-300 group-hover:text-amber-800" />
+                </Link>
+                <Link href="/books/maintenance" className="group flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 transition hover:border-amber-400 hover:bg-amber-100/60">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900"><Wrench className="size-5" /></div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{maintenanceT("title")}</p>
+                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: formatMaintenanceCount(maintenance.duplicateGroups.length), incomplete: formatMaintenanceCount(maintenance.incompleteCount), authors: formatMaintenanceCount(maintenance.authorGroups.length) })}</p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-amber-800" />
                 </Link>
               </CardContent>
             </Card>

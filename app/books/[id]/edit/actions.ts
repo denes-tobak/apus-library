@@ -105,6 +105,7 @@ export async function updateBook(
 
   revalidatePath("/dashboard");
   revalidatePath("/books");
+  revalidatePath("/books/maintenance");
   revalidatePath(`/books/${bookId}`);
   revalidatePath(`/books/${bookId}/edit`);
 

@@ -28,12 +28,14 @@ type EditBookPageProps = {
   params: Promise<{
     id: string;
   }>;
+  searchParams: Promise<{ source?: string | string[] }>;
 };
 
 export default async function EditBookPage({
   params,
+  searchParams,
 }: EditBookPageProps) {
-  const { id } = await params;
+  const [{ id }, { source }] = await Promise.all([params, searchParams]);
   const bookId = Number(id);
 
   if (!Number.isInteger(bookId) || bookId < 1) {
@@ -154,8 +156,8 @@ export default async function EditBookPage({
               <div className="flex h-full flex-col items-center justify-center px-6 text-center text-stone-900">
                <div className="mx-auto w-full max-w-[210px] lg:mx-0">
   <BookCover
-    title={book.title}
-    author={book.author}
+    title={book.title ?? ""}
+    author={book.author ?? ""}
     coverPath={book.cover_path}
     variant="details"
   />
@@ -246,12 +248,14 @@ export default async function EditBookPage({
         </aside>
 
         <div className="space-y-6">
-          <BookCoverForm
-            bookTitle={book.title}
-            coverUrl={coverUrl}
-            uploadAction={uploadBookCoverWithId}
-            removeAction={removeBookCoverWithId}
-          />
+          <div id="book-cover" className="scroll-mt-32">
+            <BookCoverForm
+              bookTitle={book.title ?? ""}
+              coverUrl={coverUrl}
+              uploadAction={uploadBookCoverWithId}
+              removeAction={removeBookCoverWithId}
+            />
+          </div>
 
           <div className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white shadow-[0_24px_70px_-40px_rgba(41,37,36,0.6)]">
             <div className="border-b border-stone-200 bg-stone-50/70 px-5 py-6 sm:px-8">
@@ -275,11 +279,12 @@ export default async function EditBookPage({
             <div className="p-5 sm:p-8">
               <BookForm
                 action={updateBookWithId}
+                autoFocusTitle={source !== "maintenance"}
                 submitLabel={t("saveChanges")}
                 cancelHref={`/books/${book.id}`}
                 initialValues={{
-                  title: book.title,
-                  author: book.author,
+                  title: book.title ?? "",
+                  author: book.author ?? "",
                   published_year:
                     book.published_year?.toString() ??
                     "",

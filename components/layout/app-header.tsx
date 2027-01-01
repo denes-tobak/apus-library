@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { KeyRound, LibraryBig } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { LibraryBig, KeyRound } from "lucide-react";
 
 import { HeaderNavigation } from "@/components/layout/header-navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -15,7 +15,10 @@ export async function AppHeader({
   displayName,
   email,
 }: AppHeaderProps) {
-  const t = await getTranslations("Password");
+  const [t, passwordT] = await Promise.all([
+    getTranslations("Navigation"),
+    getTranslations("Password"),
+  ]);
   const initial =
     displayName.trim().charAt(0).toUpperCase() || "U";
 
@@ -36,7 +39,7 @@ export async function AppHeader({
             </p>
 
             <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-amber-100/55">
-              Personal collection
+              {t("personalCollection")}
             </p>
           </div>
         </Link>
@@ -76,7 +79,9 @@ export async function AppHeader({
             {initial}
           </div>
 
-          <Link href="/change-password" aria-label={t("change")} title={t("change")} className="flex size-10 items-center justify-center rounded-xl border border-white/10 text-amber-100 hover:bg-white/10"><KeyRound className="size-4" /></Link>
+          <Link href="/change-password" aria-label={passwordT("change")} title={passwordT("change")} className="flex size-10 items-center justify-center rounded-xl border border-white/10 text-amber-100 hover:bg-white/10">
+            <KeyRound className="size-4" />
+          </Link>
           <LogoutButton />
         </div>
       </div>

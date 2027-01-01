@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 type DeleteBookButtonProps = {
   bookId: number;
   bookTitle: string;
+  deleteAction?: (state: DeleteBookState, formData: FormData) => Promise<DeleteBookState>;
 };
 
 const initialState: DeleteBookState = {
@@ -36,6 +37,7 @@ const initialState: DeleteBookState = {
 export function DeleteBookButton({
   bookId,
   bookTitle,
+  deleteAction,
 }: DeleteBookButtonProps) {
   const t = useTranslations(
     "BookDetails.deleteDialog",
@@ -48,7 +50,7 @@ export function DeleteBookButton({
 
   const [state, formAction, isPending] =
     useActionState(
-      deleteBookWithId,
+      deleteAction ?? deleteBookWithId,
       initialState,
     );
 
