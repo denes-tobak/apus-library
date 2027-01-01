@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   getFormatter,
+  getLocale,
   getTranslations,
 } from "next-intl/server";
 
@@ -46,11 +47,17 @@ const emptyStatistics: LibraryStatistics = {
 };
 
 export default async function DashboardPage() {
-  const [supabase, t, format] = await Promise.all([
+  const [supabase, t, format, locale] = await Promise.all([
     createClient(),
     getTranslations("Dashboard"),
     getFormatter(),
+    getLocale(),
   ]);
+
+  // Hungarian dashboard counts use the collection's preferred dot grouping.
+  const countFormatter = new Intl.NumberFormat(locale === "hu" ? "de-DE" : locale);
+  const formatCount = (value: number) => countFormatter.format(value);
+  const formatMaintenanceCount = (value: number) => locale === "hu" ? formatCount(value) : value;
 
   const {
     data: { user },
@@ -187,8 +194,8 @@ export default async function DashboardPage() {
 
             <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
               {t("heroDescription", {
-                books: stats.total_books,
-                authors: stats.unique_authors,
+                books: formatCount(stats.total_books),
+                authors: formatCount(stats.unique_authors),
               })}
             </p>
           </div>
@@ -238,7 +245,7 @@ export default async function DashboardPage() {
                       </CardDescription>
 
                       <CardTitle className="mt-2 font-serif text-4xl font-semibold tracking-tight text-stone-950">
-                        {format.number(statistic.value)}
+                        {formatCount(statistic.value)}
                       </CardTitle>
                     </div>
 
@@ -378,8 +385,8 @@ export default async function DashboardPage() {
 
                 <p className="mt-4 text-sm leading-6 text-stone-300">
                   {t("collectionProgressDescription", {
-                    categorized: categorizedBooks,
-                    total: stats.total_books,
+                    categorized: formatCount(categorizedBooks),
+                    total: formatCount(stats.total_books),
                   })}
                 </p>
               </CardContent>
@@ -442,7 +449,7 @@ export default async function DashboardPage() {
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900"><Wrench className="size-5" /></div>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{maintenanceT("title")}</p>
-                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: maintenance.duplicateGroups.length, incomplete: maintenance.incompleteCount, authors: maintenance.authorGroups.length })}</p>
+                    <p className="text-sm text-stone-600">{maintenance === null ? maintenanceT("summaryUnavailable") : maintenanceT("summaryAll", { groups: formatMaintenanceCount(maintenance.duplicateGroups.length), incomplete: formatMaintenanceCount(maintenance.incompleteCount), authors: formatMaintenanceCount(maintenance.authorGroups.length) })}</p>
                   </div>
                   <ChevronRight className="size-4 shrink-0 text-amber-800" />
                 </Link>
