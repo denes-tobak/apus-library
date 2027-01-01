@@ -32,6 +32,7 @@
   "totalBooks": "Total books",
   "totalBooksDescription": "Books currently stored in the library.",
   "uniqueAuthors": "Authors",
+  "statisticHelp": "About {statistic}",
   "uniqueAuthorsDescription": "Authors represented in the collection.",
   "categories": "Categories",
   "categoriesDescription": "Categories currently in use.",

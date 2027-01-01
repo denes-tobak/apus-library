@@ -32,6 +32,7 @@
   "totalBooks": "Összes könyv",
   "totalBooksDescription": "A könyvtárban jelenleg tárolt könyvek.",
   "uniqueAuthors": "Szerzők",
+  "statisticHelp": "Információ: {statistic}",
   "uniqueAuthorsDescription": "A gyűjteményben szereplő szerzők.",
   "categories": "Kategóriák",
   "categoriesDescription": "A jelenleg használt kategóriák.",
