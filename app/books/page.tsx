@@ -4,6 +4,7 @@ import {
   Download,
   LibraryBig,
   Plus,
+  ScanLine,
 } from "lucide-react";
 import {
   getLocale,
@@ -133,16 +134,24 @@ export default async function BooksPage({
               )}
             </div>
 
-            <Button
-              asChild
-              size="lg"
-              className="w-fit bg-amber-100 text-stone-950 shadow-lg shadow-black/20 hover:bg-amber-50"
-            >
-              <Link href="/books/new">
-                <Plus className="size-4" />
-                {t("addBook")}
-              </Link>
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="lg" variant="outline" className="w-fit border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white">
+                <Link href="/books/scan">
+                  <ScanLine className="size-4" />
+                  {t("scanBooks")}
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="w-fit bg-amber-100 text-stone-950 shadow-lg shadow-black/20 hover:bg-amber-50"
+              >
+                <Link href="/books/new">
+                  <Plus className="size-4" />
+                  {t("addBook")}
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
 

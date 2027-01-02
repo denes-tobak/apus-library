@@ -6,7 +6,7 @@ Updated 2027-01-02. Task numbers are stable; priority order is independent of ta
 
 The scanner is now the next major feature. The architecture and evaluation plan are documented in [Bookshelf Scanner analysis](docs/BOOKSHELF_SCANNER_ANALYSIS.md).
 
-- [ ] 020.1 — Scanner UI foundation and mock provider (next)
+- [ ] 020.1 — Scanner UI foundation and mock provider (implemented, manual acceptance pending)
 - [ ] 020.2 — Real vision provider proof of concept and cost/security controls
 - [ ] 021.1 — Multi-book shelf recognition and Hungarian accuracy evaluation
 - [ ] 021.2 — Review and duplicate checks

@@ -171,6 +171,7 @@
   "submit": "Könyv hozzáadása"
 },
 "Books": {
+  "scanBooks": "Könyvfelismerés",
     "exportAll": "Teljes könyvtár exportálása",
     "exportFiltered": "Szűrt találatok exportálása",
   "eyebrow": "A teljes gyűjtemény",
@@ -364,5 +365,37 @@
     "current": "Jelenlegi jelszó",
     "invalidCurrent": "A jelenlegi jelszó helytelen.",
     "configuration": "A jelszó-visszaállítás jelenleg nincs beállítva. Kérd a rendszergazda segítségét."
+  },
+  "BookScanner": {
+    "back": "Vissza a könyvekhez",
+    "title": "Könyvfelismerés",
+    "description": "Válassz egy fotót egy könyvről vagy egy könyvespolcrészletről.",
+    "demoTitle": "Bemutató mód",
+    "demoDescription": "A találatok előre megadott példák, nem a fényképről felismert könyvek. A fotó az eszközödön marad. Nincs AI-hívás vagy adatbázis-módosítás.",
+    "modeTitle": "Mit szeretnél felismerni?",
+    "single": "Egy könyv",
+    "shelf": "Könyvespolc",
+    "camera": "Fénykép készítése",
+    "gallery": "Fénykép kiválasztása",
+    "fileHint": "JPEG, PNG vagy WebP, legfeljebb 15 MB. Ügyelj a jó megvilágításra és az olvasható könyvgerincekre.",
+    "removeImage": "Fotó eltávolítása",
+    "preview": "A kiválasztott könyvfotó",
+    "scan": "Próbafelismerés indítása",
+    "scanning": "Találatok előkészítése…",
+    "invalidType": "Válassz JPEG, PNG vagy WebP képet.",
+    "invalidSize": "A kép nem lehet üres vagy 15 MB-nál nagyobb.",
+    "invalidImage": "A kép nem nyitható meg. Próbálkozz másik fotóval.",
+    "scanFailed": "Nem sikerült előkészíteni a példákat. Próbáld újra.",
+    "results": "Példatalálatok ({count})",
+    "clearResults": "Találatok törlése",
+    "selectBook": "{number}. könyv kijelölése",
+    "removeBook": "{number}. könyv eltávolítása",
+    "bookTitle": "Cím",
+    "author": "Szerző",
+    "missingFields": "A cím és a szerző megadása kötelező.",
+    "reviewFields": "Ellenőrizd a javított adatokat.",
+    "selectedCount": "{count} kijelölve",
+    "readyCount": "{count} hiánytalan",
+    "noSave": "Bemutató mód: semmi nem kerül mentésre. A tényleges felismerés és mentés később válik elérhetővé."
   }
 }
