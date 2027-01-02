@@ -396,6 +396,22 @@
     "reviewFields": "Please verify the corrected details.",
     "selectedCount": "{count} selected",
     "readyCount": "{count} complete",
-    "noSave": "Demo only: nothing will be saved. Real recognition and saving will be available in later steps."
+    "noSave": "Demo only: nothing will be saved. Real recognition and saving will be available in later steps.",
+    "providerTitle": "Recognition mode",
+    "liveTitle": "AI recognition (test)",
+    "liveDescription": "OpenAI will examine the optimized image. Results may be inaccurate; verify every book. The test uses API credits, with a shared limit of 10 attempts per day and 20 in total.",
+    "consent": "I agree to send this photo to OpenAI for recognition. The app does not save the photo or results; the provider may retain data for abuse monitoring. This attempt uses API credits, including failed attempts.",
+    "liveScan": "Recognize books with AI",
+    "liveScanning": "Recognizing books…",
+    "liveResults": "Recognized books ({count})",
+    "liveNoSave": "Review the results carefully. Book saving is not yet available.",
+    "noResults": "No readable books were returned. Try a closer, clearer photo.",
+    "liveUnavailable": "Real recognition is not enabled.",
+    "sessionExpired": "Your session expired. Sign in again.",
+    "quotaReached": "The shared test limit has been reached. No new AI request was sent.",
+    "quotaUnavailable": "The test quota could not be verified. No AI request was sent.",
+    "invalidLiveImage": "The photo could not be prepared for AI recognition. Try another image.",
+    "liveFailed": "Recognition failed. No automatic retry was made. Check the API configuration or try again with a clearer photo.",
+    "liveTimeout": "Recognition timed out. The attempt may still have used API credits; no automatic retry was made."
   }
 }

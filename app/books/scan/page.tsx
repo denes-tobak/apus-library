@@ -21,7 +21,7 @@ export default async function ScanBooksPage() {
         <h1 className="relative font-serif text-4xl font-semibold sm:text-5xl">{t("title")}</h1>
         <p className="relative mt-3 max-w-2xl text-stone-200">{t("description")}</p>
       </section>
-      <BookScanner />
+      <BookScanner liveEnabled={process.env.BOOK_SCANNER_LIVE_ENABLED === "true" && process.env.VERCEL_ENV !== "production" && Boolean(process.env.OPENAI_API_KEY?.trim())} />
     </div>
   );
 }
