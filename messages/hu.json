@@ -396,6 +396,22 @@
     "reviewFields": "Ellenőrizd a javított adatokat.",
     "selectedCount": "{count} kijelölve",
     "readyCount": "{count} hiánytalan",
-    "noSave": "Bemutató mód: semmi nem kerül mentésre. A tényleges felismerés és mentés később válik elérhetővé."
+    "noSave": "Bemutató mód: semmi nem kerül mentésre. A tényleges felismerés és mentés később válik elérhetővé.",
+    "providerTitle": "Felismerés módja",
+    "liveTitle": "AI-felismerés (teszt)",
+    "liveDescription": "Az OpenAI elemzi az optimalizált képet. A találatok pontatlanok lehetnek, ellenőrizd az adatokat. A teszt API-kreditet használ; közös korlát: napi 10 és összesen 20 próbálkozás.",
+    "consent": "Hozzájárulok a fotó OpenAI-nak történő elküldéséhez felismerés céljából. Az app nem menti a fotót vagy a találatokat; a szolgáltató visszaélés-megelőzés céljából megőrizhet adatokat. A sikertelen próbálkozás is fogyaszthat API-kreditet.",
+    "liveScan": "AI-felismerés indítása",
+    "liveScanning": "Könyvek felismerése…",
+    "liveResults": "Felismert könyvek ({count})",
+    "liveNoSave": "Ellenőrizd a találatokat. A könyvek mentése még nem érhető el.",
+    "noResults": "Nem érkezett olvasható könyvtalálat. Próbálkozz közelebbi, élesebb fotóval.",
+    "liveUnavailable": "A valódi felismerés nincs engedélyezve.",
+    "sessionExpired": "A munkamenet lejárt. Jelentkezz be újra.",
+    "quotaReached": "Elértük a közös tesztkorlátot. Nem indult új AI-hívás.",
+    "quotaUnavailable": "Nem sikerült ellenőrizni a tesztkorlátot. Nem indult AI-hívás.",
+    "invalidLiveImage": "A fotó nem készíthető elő az AI-felismeréshez. Próbálkozz másik képpel.",
+    "liveFailed": "A felismerés sikertelen. Nem indult automatikus újrapróbálkozás. Ellenőrizd az API beállításait, vagy próbálj élesebb fotót.",
+    "liveTimeout": "A felismerés túllépte az időkorlátot. A próbálkozás fogyaszthatott API-kreditet; nem indult automatikus újrapróbálkozás."
   }
 }
