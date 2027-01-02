@@ -171,6 +171,7 @@
   "submit": "Add book"
 },
 "Books": {
+  "scanBooks": "Book scanner",
     "exportAll": "Export entire library",
     "exportFiltered": "Export filtered results",
   "eyebrow": "The complete collection",
@@ -364,5 +365,37 @@
     "current": "Current password",
     "invalidCurrent": "The current password is incorrect.",
     "configuration": "Password recovery is not configured. Contact the administrator."
+  },
+  "BookScanner": {
+    "back": "Back to books",
+    "title": "Book scanner",
+    "description": "Choose a photo of one book or a section of your bookshelf.",
+    "demoTitle": "Demo mode",
+    "demoDescription": "The results are fixed examples, not recognition from your photo. Photos stay on this device. No AI calls or database changes.",
+    "modeTitle": "What are you scanning?",
+    "single": "One book",
+    "shelf": "Bookshelf",
+    "camera": "Take a photo",
+    "gallery": "Choose a photo",
+    "fileHint": "JPEG, PNG or WebP, up to 15 MB. Use good lighting and readable book spines.",
+    "removeImage": "Remove photo",
+    "preview": "Selected book photo",
+    "scan": "Try demo recognition",
+    "scanning": "Preparing results…",
+    "invalidType": "Choose a JPEG, PNG or WebP image.",
+    "invalidSize": "The image must be non-empty and no larger than 15 MB.",
+    "invalidImage": "This image could not be opened. Try another photo.",
+    "scanFailed": "Unable to prepare demo results. Try again.",
+    "results": "Example results ({count})",
+    "clearResults": "Clear results",
+    "selectBook": "Select book {number}",
+    "removeBook": "Remove book {number}",
+    "bookTitle": "Title",
+    "author": "Author",
+    "missingFields": "A title and author are required.",
+    "reviewFields": "Please verify the corrected details.",
+    "selectedCount": "{count} selected",
+    "readyCount": "{count} complete",
+    "noSave": "Demo only: nothing will be saved. Real recognition and saving will be available in later steps."
   }
 }
